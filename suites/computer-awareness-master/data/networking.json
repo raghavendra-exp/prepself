@@ -1,6 +1,6 @@
 {
-  "module": "Computer Networking",
-  "version": "2026.1",
+  "module": "Computer Networks, Data Link Control & Routing",
+  "version": "2026.2",
   "sections": [
     {
       "id": "network-types",
@@ -193,6 +193,103 @@
           "name": "Infrared Waves",
           "frequency": "300 GHz to 400 THz",
           "propagation": "Line-of-Sight, short range. Cannot penetrate walls (high security). Used in TV remote controls."
+        }
+      ]
+    },
+    {
+      "id": "error-flow-control",
+      "title": "Framing, Error Control (CRC/Hamming) & Sliding Window Flow Control",
+      "hindiTitle": "फ्रेमिंग, त्रुटि नियंत्रण (CRC/Hamming) एवं स्लाइडिंग विंडो",
+      "overview": "Layer 2 (Data Link) ensures reliable node-to-node frame transmission using bit/byte stuffing, CRC/Hamming error checks, and sliding window protocols.",
+      "errorControl": [
+        {
+          "method": "Parity Bit",
+          "capability": "Detects all odd-number bit errors; cannot detect even-bit errors or correct any error."
+        },
+        {
+          "method": "CRC (Cyclic Redundancy Check)",
+          "capability": "Appends k remainder bits of Modulo-2 polynomial division (XOR). Detects burst errors accurately (used in Ethernet/Wi-Fi)."
+        },
+        {
+          "method": "Hamming Code (Error Correction)",
+          "capability": "Inserts r parity bits at powers of 2 (1,2,4,8...) satisfying `2^r >= m + r + 1`. Minimum Hamming Distance `d`: detects `d-1` errors, corrects `(d-1)/2` errors."
+        }
+      ],
+      "flowControlProtocols": [
+        {
+          "protocol": "Stop-and-Wait ARQ",
+          "windowSize": "Sender = 1, Receiver = 1",
+          "efficiency": "Eta = 1 / (1 + 2a), where a = Tp / Tt (Propagation / Transmission time)"
+        },
+        {
+          "protocol": "Go-Back-N ARQ (k-bit seq)",
+          "windowSize": "Sender <= 2^k - 1, Receiver = 1",
+          "efficiency": "Retransmits damaged frame AND all subsequent frames; cumulative ACK."
+        },
+        {
+          "protocol": "Selective Repeat ARQ",
+          "windowSize": "Sender <= 2^(k-1), Receiver <= 2^(k-1)",
+          "efficiency": "Retransmits ONLY the lost/corrupted frame; out-of-order buffering at receiver."
+        }
+      ],
+      "macProtocols": [
+        {
+          "name": "CSMA/CD (IEEE 802.3 Ethernet)",
+          "rule": "Carrier Sense Multiple Access with Collision Detection. Backoff uses Binary Exponential Backoff; requires Minimum Frame Size >= 2 * Tp * BW (64 bytes in Ethernet)."
+        },
+        {
+          "name": "CSMA/CA (IEEE 802.11 Wi-Fi)",
+          "rule": "Collision Avoidance (wireless nodes cannot easily listen while transmitting — Hidden Terminal solved via RTS/CTS + DIFS/SIFS)."
+        }
+      ]
+    },
+    {
+      "id": "switching-routing-congestion",
+      "title": "Switching Techniques, Routing Algorithms (RIP/OSPF/BGP) & Congestion",
+      "hindiTitle": "स्विचिंग, राउटिंग प्रोटोकॉल (RIP/OSPF/BGP) और कंजेशन",
+      "overview": "Compares Layer 1/2/3 switching fabrics and intra-domain vs inter-domain routing algorithms.",
+      "switchingComparison": [
+        {
+          "type": "Circuit Switching",
+          "layer": "Physical",
+          "facts": "Dedicated end-to-end path reserved before call (PSTN telephony). Fixed bandwidth, no per-packet header overhead."
+        },
+        {
+          "type": "Datagram Packet Switching",
+          "layer": "Network",
+          "facts": "Connectionless; packets carry full destination IP and may take different routes / arrive out of order (Internet IP)."
+        },
+        {
+          "type": "Virtual Circuit Switching",
+          "layer": "Data Link / Network",
+          "facts": "Connection-oriented; fixed path setup with VC labels (MPLS, Frame Relay, ATM 53-byte cells)."
+        }
+      ],
+      "routingProtocols": [
+        {
+          "protocol": "RIP (Distance Vector)",
+          "algorithm": "Bellman-Ford",
+          "metric": "Hop Count (max 15 hops; 16 = infinity/unreachable). Exchange tables with neighbors every 30s (suffers count-to-infinity)."
+        },
+        {
+          "protocol": "OSPF (Link State)",
+          "algorithm": "Dijkstra Shortest Path",
+          "metric": "Link Bandwidth Cost; floods LSA packets across area (fast convergence)."
+        },
+        {
+          "protocol": "BGP (Path Vector)",
+          "algorithm": "Policy-based AS-Path",
+          "metric": "Inter-domain Exterior Gateway Protocol connecting Autonomous Systems across TCP Port 179."
+        }
+      ],
+      "congestionControl": [
+        {
+          "algorithm": "Leaky Bucket",
+          "detail": "Smooths bursty traffic into a constant fixed output rate (drops packets if bucket overflows)."
+        },
+        {
+          "algorithm": "Token Bucket",
+          "detail": "Allows controlled bursts when tokens accumulate; tokens generated at constant rate r."
         }
       ]
     }

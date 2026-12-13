@@ -1,6 +1,6 @@
 {
-  "title": "Computer Number Systems, Conversions & Data Representation",
-  "version": "2026.09",
+  "title": "Digital Logic, Number Systems & Boolean Algebra",
+  "version": "2026.2",
   "systems": [
     {
       "name": "Binary",
@@ -74,5 +74,92 @@
       "full_form": "Universal Coded Character Set",
       "facts": "Universal character encoding standard capable of encoding all world languages, mathematical symbols, and emojis (UTF-8, UTF-16, UTF-32). UTF-8 is the dominant encoding on the World Wide Web."
     }
-  ]
+  ],
+  "boolean_algebra_and_kmap": {
+    "overview": "Boolean Algebra (George Boole, 1854) uses binary truth values {0, 1} to design and simplify digital circuits inside CPUs.",
+    "fundamental_laws": [
+      {
+        "law": "Identity & Null Law",
+        "expression": "A + 0 = A, A · 1 = A | A + 1 = 1, A · 0 = 0"
+      },
+      {
+        "law": "Idempotent & Inverse",
+        "expression": "A + A = A, A · A = A | A + A' = 1, A · A' = 0"
+      },
+      {
+        "law": "Absorption Law",
+        "expression": "A + (A · B) = A | A · (A + B) = A"
+      },
+      {
+        "law": "De Morgan's Theorems",
+        "expression": "(A + B)' = A' · B' | (A · B)' = A' + B'"
+      }
+    ],
+    "logic_gates": [
+      {
+        "gate": "AND / OR / NOT",
+        "expression": "Y=A·B / Y=A+B / Y=A'",
+        "fact": "Basic logic building blocks."
+      },
+      {
+        "gate": "NAND & NOR (Universal)",
+        "expression": "Y=(A·B)' / Y=(A+B)'",
+        "fact": "Either Universal Gate alone can implement ALL other logic gates (Minimum NAND for XOR = 4, for AND = 2, for NOT = 1)."
+      },
+      {
+        "gate": "XOR & XNOR",
+        "expression": "XOR: A⊕B = A'B+AB' | XNOR: (A⊕B)' = AB+A'B'",
+        "fact": "XOR outputs 1 when inputs differ (inequality detector / Parity bit); XNOR outputs 1 when inputs match (equality comparator)."
+      }
+    ],
+    "kmap_rules": "Karnaugh Map (K-Map) groups adjacent 1s (SOP minterms m) or 0s (POS maxterms M) in powers of 2 (1, 2, 4, 8, 16). For n variables, K-Map has 2^n cells arranged in Gray Code order (00, 01, 11, 10) so adjacent cells differ by only 1 bit."
+  },
+  "combinational_and_sequential_circuits": {
+    "overview": "Combinational circuits depend ONLY on present inputs (no memory). Sequential circuits depend on present inputs + past state (clocked memory elements).",
+    "combinational_circuits": [
+      {
+        "circuit": "Half Adder",
+        "formula": "Sum = A ⊕ B, Carry = A · B",
+        "use": "Adds 2 single bits (2 inputs, 2 outputs)."
+      },
+      {
+        "circuit": "Full Adder",
+        "formula": "Sum = A ⊕ B ⊕ Cin, Cout = AB + BCin + ACin",
+        "use": "Adds 3 bits; requires 2 Half Adders + 1 OR gate."
+      },
+      {
+        "circuit": "Multiplexer (MUX)",
+        "formula": "2^n data inputs, n select lines, 1 output",
+        "use": "Data selector / Parallel-to-Serial converter (Universal combinational block)."
+      },
+      {
+        "circuit": "Demux & Decoder",
+        "formula": "Decoder: n inputs -> 2^n outputs",
+        "use": "Memory address decoding, BCD-to-7-Segment display driver."
+      }
+    ],
+    "sequential_flip_flops": [
+      {
+        "flipFlop": "SR Flip-Flop",
+        "truthRule": "S=1,R=0 -> Set(1); S=0,R=1 -> Reset(0); S=1,R=1 -> INVALID / Forbidden"
+      },
+      {
+        "flipFlop": "JK Flip-Flop",
+        "truthRule": "J=1,K=1 -> TOGGLE (Q'). Eliminates SR forbidden state; Master-Slave JK prevents Race-Around Condition."
+      },
+      {
+        "flipFlop": "D Flip-Flop (Data/Delay)",
+        "truthRule": "Q(t+1) = D. Stores 1 bit; building block of Shift Registers & Static RAM."
+      },
+      {
+        "flipFlop": "T Flip-Flop (Toggle)",
+        "truthRule": "T=1 -> Toggles state. Divide-by-2 frequency divider; builds Ripple/Synchronous Counters (mod-N counter needs ceil(log2 N) flip-flops)."
+      }
+    ]
+  },
+  "ieee_754_floating_point": {
+    "single_precision_32bit": "1 Sign bit + 8 Exponent bits (Bias = 127) + 23 Mantissa/Fraction bits. Value = (-1)^S × (1.M) × 2^(E - 127).",
+    "double_precision_64bit": "1 Sign bit + 11 Exponent bits (Bias = 1023) + 52 Mantissa bits.",
+    "exam_fact": "Normalized IEEE 754 always assumes an implicit leading '1.' before the mantissa binary point."
+  }
 }

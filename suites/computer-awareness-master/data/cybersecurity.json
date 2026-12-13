@@ -1,6 +1,6 @@
 {
-  "module": "Cybersecurity, Cryptography & IT Law",
-  "version": "2026.1",
+  "module": "Cybersecurity, Cryptography (RSA/AES/TLS) & IT Act 2000",
+  "version": "2026.2",
   "sections": [
     {
       "id": "malware-types",
@@ -173,6 +173,62 @@
         "established": "January 2004 under Section 70B of the IT Act.",
         "role": "National nodal agency for responding to computer security incidents, issuing security advisories, handling incident response for Indian cyber space."
       }
+    },
+    {
+      "id": "symmetric-asymmetric-rsa",
+      "title": "Symmetric (DES/AES) vs Asymmetric (RSA & Diffie-Hellman) Cryptography",
+      "hindiTitle": "सिमेट्रिक बनाम असिमेट्रिक क्रिप्टोग्राफी (AES/RSA)",
+      "overview": "Symmetric encryption shares ONE secret key (fast bulk encryption). Asymmetric cryptography uses a Public/Private Key pair (key exchange, digital signatures).",
+      "algorithms": [
+        {
+          "name": "DES (Data Encryption Standard)",
+          "keyBits": "56-bit effective (64-bit block, 16-round Feistel)",
+          "status": "Broken (obsolete; replaced by 3DES and AES)."
+        },
+        {
+          "name": "AES (Advanced Encryption Standard)",
+          "keyBits": "128 / 192 / 256-bit keys (128-bit block, Rijndael SPN)",
+          "status": "Global symmetric encryption standard (10/12/14 rounds)."
+        },
+        {
+          "name": "RSA (Rivest-Shamir-Adleman)",
+          "keyBits": "2048–4096 bits",
+          "status": "Security based on hardness of factoring `n = p * q`; Euler totient `phi(n) = (p-1)(q-1)`; `e * d ≡ 1 (mod phi(n))`."
+        },
+        {
+          "name": "Diffie-Hellman",
+          "keyBits": "Discrete Logarithm problem",
+          "status": "Allows two parties to derive a shared secret key over an insecure channel."
+        }
+      ],
+      "examTips": [
+        "Symmetric needs `n(n-1)/2` keys for n users; Asymmetric needs `2n` keys for n users.",
+        "Hashing (SHA-256 = 256 bits, MD5 = 128 bits broken) is ONE-WAY (cannot decrypt); Digital Signatures sign a message hash with the SENDER'S PRIVATE KEY for Authentication & Non-repudiation."
+      ]
+    },
+    {
+      "id": "tls-firewalls-owasp",
+      "title": "HTTPS / TLS Handshake, Firewalls (IDS/IPS) & OWASP Web Security",
+      "hindiTitle": "HTTPS/TLS, फ़ायरवॉल और OWASP वेब सुरक्षा",
+      "overview": "Practical network & web application defenses every programmer must build.",
+      "owaspAttacks": [
+        {
+          "attack": "SQL Injection (SQLi)",
+          "defense": "Always use Parameterized Queries / Prepared Statements (`?`), never concatenate user input directly into SQL strings."
+        },
+        {
+          "attack": "XSS (Cross-Site Scripting)",
+          "defense": "Escape/encode untrusted HTML output (`&lt;`), set `HttpOnly` cookies, enforce Content-Security-Policy (CSP)."
+        },
+        {
+          "attack": "CSRF (Cross-Site Request Forgery)",
+          "defense": "Use anti-CSRF random tokens + `SameSite=Strict/Lax` cookie attribute."
+        },
+        {
+          "attack": "Packet Filter vs Stateful Firewall vs IDS/IPS",
+          "defense": "IDS detects & alerts passively; IPS actively blocks malicious traffic inline; Stateful firewalls track TCP connection state."
+        }
+      ]
     }
   ]
 }

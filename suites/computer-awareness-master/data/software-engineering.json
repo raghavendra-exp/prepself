@@ -1,0 +1,170 @@
+{
+  "module": "Software Engineering, Testing, Metrics & Compiler Design",
+  "version": "2026.1",
+  "sections": [
+    {
+      "id": "sdlc-models",
+      "title": "SDLC Process Models & Requirements Engineering (SRS)",
+      "hindiTitle": "SDLC मॉडल एवं SRS आवश्यकता विश्लेषण",
+      "overview": "Software Engineering applies systematic engineering principles to build reliable, maintainable, cost-effective software on schedule.",
+      "processModels": [
+        {
+          "model": "Waterfall Model (Classic)",
+          "bestFor": "Stable, well-understood requirements",
+          "limitation": "Rigid linear stages; working software seen only at the very end; high change cost."
+        },
+        {
+          "model": "V-Model (Verification & Validation)",
+          "bestFor": "Safety-critical systems",
+          "limitation": "Maps each dev phase to a test phase (Req->Acceptance, Design->System, Code->Unit)."
+        },
+        {
+          "model": "Prototyping & RAD",
+          "bestFor": "Unclear UI/UX requirements",
+          "limitation": "Rapid feedback via throwaway/evolutionary prototype in 60-90 days."
+        },
+        {
+          "model": "Spiral Model (Barry Boehm)",
+          "bestFor": "Large high-risk projects",
+          "limitation": "4 quadrants per loop: Objectives -> Risk Analysis -> Engineering -> Planning next cycle."
+        },
+        {
+          "model": "Agile & Scrum",
+          "bestFor": "Rapidly evolving web/enterprise products",
+          "limitation": "Iterative 2-4 week Sprints, Daily Standup, Product Owner, Scrum Master, working increments."
+        }
+      ],
+      "srsQualities": "IEEE 830 Software Requirements Specification (SRS) bridges client and developer. Desirable traits: Correct, Unambiguous, Complete, Consistent, Verifiable, Modifiable, Traceable (captures Functional + Non-Functional requirements).",
+      "examTips": [
+        "Verification = 'Are we building the product RIGHT?' (Reviews/Static checks). Validation = 'Are we building the RIGHT product?' (Dynamic execution/Testing).",
+        "Risk Analysis is the signature strength of Boehm's Spiral Model."
+      ]
+    },
+    {
+      "id": "design-coupling-cohesion-cocomo",
+      "title": "DFD/UML Design, Coupling vs Cohesion & COCOMO Estimation",
+      "hindiTitle": "डिज़ाइन (DFD/UML), कपलिंग बनाम कोहेजन और COCOMO",
+      "overview": "Modular design maximizes intra-module focus (Cohesion) and minimizes inter-module dependency (Coupling).",
+      "couplingScale": [
+        {
+          "rank": "1 (Best - Lowest)",
+          "type": "Data Coupling",
+          "desc": "Modules pass only necessary primitive data parameters."
+        },
+        {
+          "rank": "2",
+          "type": "Stamp Coupling",
+          "desc": "Modules pass composite data structures/records when only a few fields are used."
+        },
+        {
+          "rank": "3",
+          "type": "Control Coupling",
+          "desc": "One module passes a control flag deciding execution flow of another."
+        },
+        {
+          "rank": "4",
+          "type": "Common Coupling",
+          "desc": "Multiple modules read/write shared Global variables."
+        },
+        {
+          "rank": "5 (Worst - Highest)",
+          "type": "Content Coupling",
+          "desc": "One module directly modifies internal local data or branches into another module."
+        }
+      ],
+      "cohesionScale": "Worst -> Best Cohesion: Coincidental < Logical < Temporal < Procedural < Communicational < Sequential < Functional (Best: module does ONE well-defined task).",
+      "dfdAndCocomo": [
+        {
+          "tool": "DFD (Data Flow Diagram)",
+          "details": "Context Diagram = Level 0 DFD (1 process bubble showing external entities). Note: Data CANNOT move directly between two External Entities or two Data Stores without a Process bubble!"
+        },
+        {
+          "tool": "COCOMO (Constructive Cost Model)",
+          "details": "Effort E = a * (KLOC)^b person-months (Organic a=2.4,b=1.05; Semi-detached a=3.0,b=1.12; Embedded a=3.6,b=1.20)."
+        }
+      ]
+    },
+    {
+      "id": "software-testing-quality",
+      "title": "Black-Box / White-Box Testing, Cyclomatic Complexity & CMMI",
+      "hindiTitle": "सॉफ्टवेयर टेस्टिंग, साइक्लोमैटिक जटिलता और CMMI",
+      "overview": "Covers structured testing hierarchy, McCabe's complexity metric, and organizational maturity standards.",
+      "testingMatrix": [
+        {
+          "category": "Unit -> Integration -> System -> Acceptance",
+          "detail": "Integration uses Stubs (Top-Down dummy callee) and Drivers (Bottom-Up dummy caller). Alpha testing = developer site; Beta testing = real users at customer site."
+        },
+        {
+          "category": "Black-Box (Functional Testing)",
+          "detail": "Ignores internal source code. Uses Equivalence Class Partitioning and Boundary Value Analysis (BVA) to catch edge errors."
+        },
+        {
+          "category": "White-Box (Structural Testing)",
+          "detail": "Examines source code control flow paths: Statement Coverage, Branch Coverage, Path Coverage."
+        }
+      ],
+      "cyclomaticComplexity": "McCabe's Cyclomatic Complexity V(G) counts linearly independent paths (minimum test cases for branch coverage): V(G) = E - N + 2P (Edges - Nodes + 2*ConnectedComponents) = Predicate_Nodes + 1 = Number of Bounded Regions + 1.",
+      "cmmiLevels": "CMMI 5 Maturity Levels: 1 Initial (ad-hoc) -> 2 Managed -> 3 Defined -> 4 Quantitatively Managed -> 5 Optimizing (continuous improvement)."
+    },
+    {
+      "id": "compiler-design-automata",
+      "title": "Compiler 6 Phases, Parsers & Theory of Computation Basics",
+      "hindiTitle": "कंपाइलर के 6 चरण, पार्सर और ऑटोमेटा सिद्धांत",
+      "overview": "How a compiler translates high-level source code into machine object code, plus Formal Languages & Automata.",
+      "compilerPhases": [
+        {
+          "step": 1,
+          "name": "Lexical Analysis (Scanner)",
+          "detail": "Reads character stream, removes whitespace/comments, outputs Tokens using Regular Expressions / Finite Automata."
+        },
+        {
+          "step": 2,
+          "name": "Syntax Analysis (Parser)",
+          "detail": "Verifies grammar rules (CFG), builds Parse Tree / AST (Top-Down LL(1) vs Bottom-Up LR/LALR shift-reduce)."
+        },
+        {
+          "step": 3,
+          "name": "Semantic Analysis",
+          "detail": "Checks type compatibility, undeclared variables, array bounds using Symbol Table."
+        },
+        {
+          "step": 4,
+          "name": "Intermediate Code Gen",
+          "detail": "Generates machine-independent 3-Address Code (`t1 = a + b`)."
+        },
+        {
+          "step": 5,
+          "name": "Code Optimization",
+          "detail": "Dead-code elimination, loop invariant code motion, constant folding."
+        },
+        {
+          "step": 6,
+          "name": "Target Code Generation",
+          "detail": "Register allocation and assembly/machine instruction emission."
+        }
+      ],
+      "chomskyHierarchy": [
+        {
+          "type": "Type-3 (Regular Grammar)",
+          "automaton": "Finite Automata (DFA / NFA)",
+          "example": "Identifiers, Keywords, Lexical Tokens"
+        },
+        {
+          "type": "Type-2 (Context-Free CFG)",
+          "automaton": "Pushdown Automaton (PDA - uses Stack)",
+          "example": "Balanced parentheses `{a^n b^n}`, Programming Language Syntax"
+        },
+        {
+          "type": "Type-1 (Context-Sensitive)",
+          "automaton": "Linear Bounded Automaton (LBA)",
+          "example": "`a^n b^n c^n`"
+        },
+        {
+          "type": "Type-0 (Unrestricted)",
+          "automaton": "Turing Machine (TM)",
+          "example": "Recursively Enumerable Languages (General computation)"
+        }
+      ]
+    }
+  ]
+}

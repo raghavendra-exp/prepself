@@ -1,0 +1,274 @@
+{
+  "module": "UPPSC PCS Programmer Grade-2: Complete Syllabus, Notes Map & PYQs",
+  "version": "2026.1 (Advt. A-2/E-1/2026)",
+  "sections": [
+    {
+      "id": "uppsc-blueprint-eligibility",
+      "title": "Exam Blueprint, Eligibility & Selection Scheme",
+      "hindiTitle": "UPPSC प्रोग्रामर ग्रेड-2: परीक्षा पैटर्न एवं पात्रता",
+      "overview": "UPPSC Programmer Grade-2 is a Group-B Non-Gazetted technical officer recruitment (Pay Matrix Level-7: Rs. 44,900 - 1,42,400) conducted by Uttar Pradesh Public Service Commission (uppsc.up.nic.in). Under Advt. No. A-2/E-1/2026, selection for Programmer Grade-2 is via objective written MCQ test with NO typing test.",
+      "examScheme": [
+        {
+          "part": "Part A",
+          "subject": "Computer Application & Core CS/IT",
+          "questions": 50,
+          "marks": 100,
+          "weightage": "58.8%"
+        },
+        {
+          "part": "Part B",
+          "subject": "Logical / Mental Ability",
+          "questions": 15,
+          "marks": 30,
+          "weightage": "17.6%"
+        },
+        {
+          "part": "Part C",
+          "subject": "Mathematics (Fundamental Concepts)",
+          "questions": 10,
+          "marks": 20,
+          "weightage": "11.8%"
+        },
+        {
+          "part": "Part D",
+          "subject": "English Comprehension (Unseen Passage)",
+          "questions": 10,
+          "marks": 20,
+          "weightage": "11.8%"
+        },
+        {
+          "part": "TOTAL",
+          "subject": "Single 2-Hour Objective Paper",
+          "questions": 85,
+          "marks": 170,
+          "weightage": "100% (+2 / -0.67)"
+        }
+      ],
+      "eligibilityAndTimeline": [
+        {
+          "item": "Advertisement & Dates",
+          "detail": "Advt. No. A-2/E-1/2026 (Applied Aug 3 – Sep 3, 2026). Pay Level-7 (Group-B Non-Gazetted)."
+        },
+        {
+          "item": "Age & Qualification",
+          "detail": "Age 21–40 years (as of Jul 1, 2026 + UP category relaxations). Bachelor's degree + PGDCA / NIELIT (DOEACC) 'A' Level or recognized CS/IT qualification + C/C++/RDBMS/OS proficiency."
+        },
+        {
+          "item": "Negative Marking",
+          "detail": "1/3rd (0.33 / ~0.67 marks out of 2) deducted for each wrong or multiple-marked answer."
+        },
+        {
+          "item": "UPPSC vs UPPRPB Distinction",
+          "detail": "UPPSC Programmer Grade-2 (uppsc.up.nic.in) is civil/planning/finance technical cadre (85 Qs / 170 Marks), distinct from UP Police (UPPRPB) Computer Programmer."
+        }
+      ],
+      "examTips": [
+        "Because negative marking is strict (1/3rd), skip pure blind guesses while ensuring high accuracy in SQL, C outputs, OS, and Logical Ability.",
+        "Every single CS/IT topic in Part A has a complete chapter right here in the left sidebar of Computer Awareness Master!"
+      ]
+    },
+    {
+      "id": "uppsc-chapter-roadmap",
+      "title": "Complete Syllabus-to-Chapter Study Map (Read Like a Book)",
+      "hindiTitle": "संपूर्ण पाठ्यक्रम से पुस्तक अध्याय मैपिंग",
+      "overview": "Follow these 10 units strictly in order using the left sidebar Syllabus Study Modules — together they form a complete zero-to-hero textbook for UPPSC Programmer Grade-2.",
+      "chapterMap": [
+        {
+          "syllabusUnit": "1. Fundamentals, Number Systems & Digital Logic",
+          "sidebarModule": "Fundamentals & History + Digital Logic & Number Systems",
+          "keyTopics": "Binary/Octal/Hex, 1's/2's Complement, IEEE 754, Boolean/De Morgan, K-Map, Adders, MUX, Flip-Flops"
+        },
+        {
+          "syllabusUnit": "2. Computer Architecture & Memory Hierarchy",
+          "sidebarModule": "Hardware & CPU Architecture + Memory, Cache & Storage",
+          "keyTopics": "Instruction formats, Addressing modes, 5-stage Pipeline, DMA, Cache Mapping, Virtual Memory Page Replacement, RAID"
+        },
+        {
+          "syllabusUnit": "3. Operating Systems & UNIX/Linux",
+          "sidebarModule": "Operating Systems & UNIX",
+          "keyTopics": "CPU Scheduling (FCFS/SJF/RR), Semaphores, Coffman & Banker's Deadlock, Paging/Belady, Disk Scheduling, Inodes, Shell cmds"
+        },
+        {
+          "syllabusUnit": "4. C, C++, Java & Data Structures",
+          "sidebarModule": "C, C++, Java, Python & DSA",
+          "keyTopics": "C pointers/storage classes/output tracing, Struct vs Union, OOPs/Virtual/JVM, Arrays/Stacks/Queues/BST/AVL/Heaps/Dijkstra/Sorting"
+        },
+        {
+          "syllabusUnit": "5. DBMS, ER Model, Normalization & SQL",
+          "sidebarModule": "DBMS, Normalization & SQL",
+          "keyTopics": "ER Diagrams, Relational Algebra, Keys, 1NF–5NF Normalization, SQL DDL/DML/TCL/Joins/HAVING, Triggers, Strict 2PL, B+ Trees"
+        },
+        {
+          "syllabusUnit": "6. Networks, OSI/TCP-IP, Subnetting & Sockets",
+          "sidebarModule": "Computer Networks & Switching + Protocols, OSI & Subnetting",
+          "keyTopics": "Topologies, CRC/Hamming, Sliding Window, CSMA/CD, RIP/OSPF/BGP, OSI 7 layers, CIDR /26 subnetting, TCP 3-way, Ports"
+        },
+        {
+          "syllabusUnit": "7. Web Tech (HTML/CSS/JS/XML) & Servers",
+          "sidebarModule": "Web (HTML/CSS/JS) & Cloud + MS Office",
+          "keyTopics": "HTML5 forms, CSS Box Model/Flex, ES6 JS DOM/Async, XML/DTD, HTTP Status, Apache/IIS/PHP/ASP/.NET, Word/Excel/Access"
+        },
+        {
+          "syllabusUnit": "8. Cybersecurity & Software Engineering",
+          "sidebarModule": "Cybersecurity, Crypto & IT Act + Software Engg & Compilers",
+          "keyTopics": "AES/RSA/Hashing/TLS, SQLi/XSS/IT Act 2000, SDLC Waterfall/Spiral/Agile, DFD, Coupling/Cohesion, Cyclomatic V(G), Compilers"
+        },
+        {
+          "syllabusUnit": "9. Logical Ability, Fundamental Math & English",
+          "sidebarModule": "Next Chapter in THIS Module ->",
+          "keyTopics": "Series, Coding, Blood Relations, Clocks/Calendars, Matrices, Calculus, Probability, Unseen Passage Inference"
+        }
+      ]
+    },
+    {
+      "id": "uppsc-part-bcd-notes",
+      "title": "Parts B, C & D Handbook (Logical Ability, Math & English — 70 Marks)",
+      "hindiTitle": "भाग B, C एवं D नोट्स (तर्कशक्ति, गणित एवं अंग्रेजी — 70 अंक)",
+      "overview": "Don't ignore the 70 non-CS marks! Mastering Parts B, C, and D converts average CS candidates into top-rankers.",
+      "logicalAbilityNotes": [
+        {
+          "topic": "Clock Formula",
+          "formula": "Angle = |30H - 5.5M| (subtract from 360 if > 180). Hands coincide 11 times in 12 hours, 22 times in 24 hours."
+        },
+        {
+          "topic": "Calendar Odd Days",
+          "formula": "Normal yr = 1 odd day, Leap yr = 2 odd days; 100 yrs = 5, 200 yrs = 3, 300 yrs = 1, 400 yrs = 0."
+        },
+        {
+          "topic": "Coding-Decoding & Series",
+          "formula": "Check Opposite pairs (sum=27: A+Z, C+X), +1/-2 shifts, squares/cubes +/- k, or *2 +/- 1 steps."
+        }
+      ],
+      "mathematicsNotes": [
+        {
+          "topic": "Matrices & Determinants",
+          "formula": "2x2 |A| = ad - bc; Singular matrix has |A| = 0; Inverse exists iff |A| != 0: A^(-1) = adj(A) / |A|."
+        },
+        {
+          "topic": "Calculus Essentials",
+          "formula": "d/dx(x^n) = n*x^(n-1); d/dx(e^x)=e^x; d/dx(ln x)=1/x; Integral x^n dx = x^(n+1)/(n+1) + C."
+        },
+        {
+          "topic": "Probability & Statistics",
+          "formula": "P(A U B) = P(A) + P(B) - P(A ∩ B); Mean >= Median >= Mode relation (approx): Mode = 3*Median - 2*Mean."
+        },
+        {
+          "topic": "Arithmetic Core",
+          "formula": "2-year (CI - SI) = P(R/100)^2; Net % change = a + b + (ab)/100; Average speed (equal dist) = 2xy/(x+y)."
+        }
+      ],
+      "englishComprehensionStrategy": "4-Step Unseen Passage Protocol: (1) Skim questions in 40 seconds first to lock target keywords; (2) Read passage paragraph-by-paragraph mapping claims; (3) Eliminate extreme/external choices ('never', 'always' unless explicit); (4) Plug vocabulary options back into sentence context to verify tone & grammar.",
+      "examTips": [
+        "Use the Mains Exam Simulator tab in the sidebar -> select 'UPPSC PCS Programmer Grade-2 (CS & IT 50-Q Mock)' for full +2 / -0.67 timed drills!"
+      ]
+    },
+    {
+      "id": "uppsc-worked-pyqs",
+      "title": "20 Solved UPPSC Programmer & Technical PYQs (With Book Explanations)",
+      "hindiTitle": "20 हल किए गए UPPSC प्रोग्रामर पिछले वर्ष के प्रश्न (PYQs)",
+      "overview": "Authentic UPPSC / UP Computer Cadre solved questions covering exact code tracing, SQL queries, OS deadlocks, networking, and aptitude.",
+      "solvedQuestions": [
+        {
+          "q": "Q1 [C]: `break` CANNOT be used directly with which construct unless nested in a loop/switch?",
+          "answer": "(C) if-else statement",
+          "explanation": "C restricts `break` to terminating loops (`for`, `while`, `do-while`) or `switch` blocks."
+        },
+        {
+          "q": "Q2 [C Pointers]: `int arr[]={10,20,30}; char *p=(char*)arr; printf(\"%d\", *(int*)(p+4));` (32-bit int)",
+          "answer": "20",
+          "explanation": "`char*` shifts by 1 byte per increment, so `p+4` advances 4 bytes = `sizeof(int)`, pointing to `arr[1]=20`."
+        },
+        {
+          "q": "Q3 [C Storage]: Which storage class retains value across function calls & defaults to 0?",
+          "answer": "static",
+          "explanation": "`static` lives in the Data Segment for program lifetime and initializes once to 0."
+        },
+        {
+          "q": "Q4 [C++ OOP]: Wrapping data and methods inside a single class with data hiding is:",
+          "answer": "Encapsulation",
+          "explanation": "Bundles attributes & behavior while hiding private fields from external mutation."
+        },
+        {
+          "q": "Q5 [DSA]: Worst-case time complexity of searching an unbalanced Binary Search Tree (BST)?",
+          "answer": "O(n)",
+          "explanation": "Skewed insertion degenerates a BST into a linked chain of height n."
+        },
+        {
+          "q": "Q6 [DSA]: Which data structure manages recursive function calls internally?",
+          "answer": "Stack (LIFO)",
+          "explanation": "Activation records push/pop on the call stack in Last-In-First-Out order."
+        },
+        {
+          "q": "Q7 [DSA]: Which traversal of a BST prints keys in strictly ascending sorted order?",
+          "answer": "Inorder (Left-Root-Right)",
+          "explanation": "Visits smaller left children, then root, then larger right children."
+        },
+        {
+          "q": "Q8 [DBMS]: Which normal form eliminates non-trivial Multi-Valued Dependencies?",
+          "answer": "4NF",
+          "explanation": "2NF removes partial, 3NF transitive, BCNF non-superkey determinants, and 4NF multi-valued dependencies."
+        },
+        {
+          "q": "Q9 [DBMS SQL]: Which SQL command permanently deletes BOTH table rows AND schema definition?",
+          "answer": "DROP",
+          "explanation": "`DROP` (DDL) deletes data + metadata; `TRUNCATE` empties rows keeping structure; `DELETE` removes rows (DML)."
+        },
+        {
+          "q": "Q10 [DBMS TCL]: Which command creates a partial rollback checkpoint inside a transaction?",
+          "answer": "SAVEPOINT",
+          "explanation": "Allows `ROLLBACK TO savepoint_name` without aborting earlier statements."
+        },
+        {
+          "q": "Q11 [OS]: Dijkstra's Banker's Algorithm is used for:",
+          "answer": "Deadlock Avoidance",
+          "explanation": "Simulates resource allocation and checks for a Safe Sequence before granting requests."
+        },
+        {
+          "q": "Q12 [OS]: Which page replacement algorithm suffers from Belady's Anomaly?",
+          "answer": "FIFO",
+          "explanation": "FIFO can incur MORE page faults when allocated more physical frames."
+        },
+        {
+          "q": "Q13 [OS Linux]: What permissions does `chmod 750 app.sh` assign?",
+          "answer": "Owner: rwx, Group: r-x, Others: ---",
+          "explanation": "7=4+2+1 (rwx), 5=4+0+1 (r-x), 0=000 (---)."
+        },
+        {
+          "q": "Q14 [Networks]: UDP operates at which OSI layer?",
+          "answer": "Layer 4 — Transport Layer",
+          "explanation": "TCP and UDP are Transport Layer (Layer 4); ICMP is Layer 3; HTTP/DNS/SSH are Layer 7."
+        },
+        {
+          "q": "Q15 [Networks]: An IPv4 address whose first octet begins with `1110` belongs to:",
+          "answer": "Class D (Multicast, 224–239)",
+          "explanation": "Prefixes: A=`0`, B=`10`, C=`110`, D=`1110`, E=`1111`."
+        },
+        {
+          "q": "Q16 [Networks]: How many usable hosts exist in a `/26` IPv4 subnet?",
+          "answer": "62 hosts",
+          "explanation": "`32 - 26 = 6` host bits -> `2^6 - 2 = 64 - 2 = 62` usable addresses."
+        },
+        {
+          "q": "Q17 [Web]: In XML, what does `DTD` stand for?",
+          "answer": "Document Type Definition",
+          "explanation": "Defines allowed XML elements, hierarchy, and attributes for document validity."
+        },
+        {
+          "q": "Q18 [SE]: Modular software design strives for:",
+          "answer": "High Cohesion & Low Coupling",
+          "explanation": "Focused single-purpose modules with minimal inter-module global dependencies."
+        },
+        {
+          "q": "Q19 [Logic]: Angle between clock hands at `3:30`?",
+          "answer": "75°",
+          "explanation": "`|30(3) - 5.5(30)| = |90 - 165| = 75°`."
+        },
+        {
+          "q": "Q20 [Math]: Probability of rolling a prime number on a fair 6-sided die?",
+          "answer": "1/2",
+          "explanation": "Primes `{2, 3, 5}` = 3 out of 6 = 1/2 (1 is neither prime nor composite)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "title": "Computer Memory Hierarchy, Storage Units & Types",
-  "version": "2026.10",
+  "version": "2026.11",
   "units": [
     {
       "unit": "Bit (Binary Digit)",
@@ -221,5 +221,76 @@
       "speed": "700 MB / 4.7 GB / 25-50 GB",
       "keyFact": "Blu-ray uses shorter-wavelength blue-violet laser (405 nm) for denser pits."
     }
-  ]
+  ],
+  "virtual_memory_page_replacement": {
+    "overview": "OS allocates non-contiguous physical frames to virtual pages via Page Tables (speeded up by TLB hardware cache).",
+    "formulas": [
+      {
+        "metric": "Page Offset Bits",
+        "formula": "log2(Page_Size). Number of Pages = Logical_Address_Space / Page_Size."
+      },
+      {
+        "metric": "TLB Effective Access Time",
+        "formula": "EAT = Hit_Ratio * (T_tlb + T_mem) + (1 - Hit_Ratio) * (T_tlb + 2 * T_mem)"
+      }
+    ],
+    "algorithms_comparison": [
+      {
+        "algorithm": "FIFO (First-In, First-Out)",
+        "rule": "Evicts oldest loaded page using a Queue. Simple, BUT suffers from Belady's Anomaly (more frames can yield MORE faults, e.g. 1,2,3,4,1,2,5,1,2,3,4,5 with 3 vs 4 frames)."
+      },
+      {
+        "algorithm": "Optimal (Belady MIN)",
+        "rule": "Evicts page unused for longest time in FUTURE. Lowest possible page faults (benchmark baseline; impossible in real online OS)."
+      },
+      {
+        "algorithm": "LRU (Least Recently Used)",
+        "rule": "Evicts page unused for longest time in PAST. Stack algorithm -> NO Belady's Anomaly; mimics Optimal closely."
+      }
+    ],
+    "thrashing": "Occurs when active working set > available physical RAM frames: CPU utilization plummets as OS constantly swaps pages in/out. Prevented via Working Set Model or Page Fault Frequency control."
+  },
+  "allocation_and_raid": {
+    "contiguous_allocation": [
+      {
+        "fit": "First Fit",
+        "behavior": "Allocates FIRST hole large enough. Fast, low search overhead."
+      },
+      {
+        "fit": "Best Fit",
+        "behavior": "Allocates SMALLEST sufficient hole. Leaves tiny unusable fragments (external fragmentation)."
+      },
+      {
+        "fit": "Worst Fit",
+        "behavior": "Allocates LARGEST hole to leave bigger leftover holes."
+      }
+    ],
+    "raid_levels": [
+      {
+        "level": "RAID 0 (Striping)",
+        "minDisks": "2",
+        "faultTolerance": "0 drives (None — fastest R/W, zero redundancy)"
+      },
+      {
+        "level": "RAID 1 (Mirroring)",
+        "minDisks": "2",
+        "faultTolerance": "1 drive (50% capacity efficiency; 100% duplicate copy)"
+      },
+      {
+        "level": "RAID 5 (Distributed Parity)",
+        "minDisks": "3",
+        "faultTolerance": "1 drive (1 disk worth parity distributed across all drives)"
+      },
+      {
+        "level": "RAID 6 (Dual Parity)",
+        "minDisks": "4",
+        "faultTolerance": "2 drives (double distributed parity)"
+      },
+      {
+        "level": "RAID 10 (1+0)",
+        "minDisks": "4",
+        "faultTolerance": "1 drive per mirror pair (high speed + safety)"
+      }
+    ]
+  }
 }

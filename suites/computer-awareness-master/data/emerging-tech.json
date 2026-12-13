@@ -141,6 +141,26 @@
           ]
         }
       ]
+    },
+    {
+      "id": "big-data-hadoop-llm",
+      "title": "Big Data (5Vs, Hadoop/MapReduce) & Generative AI / Transformers",
+      "hindiTitle": "बिग डेटा (Hadoop/MapReduce) एवं जेनरेटिव AI",
+      "overview": "Modern data engineering and transformer architectures.",
+      "bigDataConcepts": [
+        {
+          "concept": "5Vs of Big Data",
+          "detail": "Volume (scale), Velocity (real-time streaming), Variety (structured/semi/unstructured), Veracity (trustworthiness), Value."
+        },
+        {
+          "concept": "HDFS & MapReduce",
+          "detail": "Hadoop Distributed File System splits huge datasets into 128 MB blocks across commodity nodes (NameNode = master metadata, DataNode = blocks) processed in parallel by Map & Reduce phases."
+        },
+        {
+          "concept": "Transformers & RAG",
+          "detail": "Self-Attention (`Attention(Q,K,V)`) powers LLMs (GPT, Gemini); Retrieval-Augmented Generation (RAG) grounds LLM answers in verified external vector/SQL databases."
+        }
+      ]
     }
   ]
 }

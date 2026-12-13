@@ -1,6 +1,6 @@
 {
-  "module": "Operating Systems",
-  "version": "2026.1",
+  "module": "Operating Systems, Scheduling, Deadlocks & UNIX/Linux",
+  "version": "2026.2",
   "sections": [
     {
       "id": "os-fundamentals",
@@ -245,6 +245,86 @@
           "command": "man",
           "desc": "Display reference manual pages for any command."
         }
+      ]
+    },
+    {
+      "id": "cpu-scheduling-synchronization",
+      "title": "CPU Scheduling Formulas, Process Sync & Deadlocks",
+      "hindiTitle": "CPU शेड्यूलिंग, सिंक्रोनाइज़ेशन एवं डेडलॉक",
+      "overview": "Complete textbook rules for CPU scheduling metrics, critical-section synchronization, and Dijkstra's Banker's Algorithm.",
+      "formulas": [
+        {
+          "metric": "Turnaround Time (TAT)",
+          "formula": "TAT = Completion Time (CT) - Arrival Time (AT)"
+        },
+        {
+          "metric": "Waiting Time (WT)",
+          "formula": "WT = Turnaround Time (TAT) - Burst Time (BT)"
+        },
+        {
+          "metric": "Response Time (RT)",
+          "formula": "RT = First CPU Allocation Time - Arrival Time (AT)"
+        },
+        {
+          "metric": "Throughput",
+          "formula": "Number of processes completed per unit time"
+        }
+      ],
+      "schedulingAlgorithms": [
+        {
+          "algo": "FCFS",
+          "mode": "Non-preemptive",
+          "notes": "Simple FIFO queue. Suffers from Convoy Effect when a long CPU-bound job blocks short I/O jobs."
+        },
+        {
+          "algo": "SJF / SRTF",
+          "mode": "Non-preemptive / Preemptive",
+          "notes": "Provably optimal minimum Average Waiting Time. Risk: Starvation of long jobs (solved via Aging)."
+        },
+        {
+          "algo": "Round Robin (RR)",
+          "mode": "Preemptive (Time Quantum q)",
+          "notes": "Fair time-sharing; if q -> infinity becomes FCFS; if q too small -> high Context Switch overhead."
+        }
+      ],
+      "deadlockCoffmanAndBanker": [
+        {
+          "concept": "4 Coffman Conditions (ALL 4 Required)",
+          "detail": "1) Mutual Exclusion, 2) Hold and Wait, 3) No Preemption, 4) Circular Wait. Breaking ANY one guarantees Deadlock Prevention."
+        },
+        {
+          "concept": "Banker's Algorithm (Deadlock Avoidance)",
+          "detail": "Computes `Need[i] = Max[i] - Allocation[i]` and verifies a Safe Sequence `<P1, P2, ...>` exists using `Available` resources before granting a request."
+        }
+      ],
+      "examTips": [
+        "Binary Semaphore (values 0/1) implements Mutual Exclusion; Counting Semaphore tracks multiple identical resource instances.",
+        "Threads within the same process SHARE Code, Data, Heap & Open Files, while each thread keeps its OWN Stack, Registers & Program Counter."
+      ]
+    },
+    {
+      "id": "disk-scheduling-inodes",
+      "title": "Disk Scheduling, File Allocation & UNIX Inodes / Shell Scripting",
+      "hindiTitle": "डिस्क शेड्यूलिंग, इनोड एवं यूनिक्स शेल स्क्रिप्टिंग",
+      "overview": "Covers secondary storage arm scheduling algorithms, UNIX Inode pointer limits, and Bash shell scripting constructs.",
+      "diskAlgorithms": [
+        {
+          "name": "FCFS Disk",
+          "behavior": "Services cylinder requests in arrival order (fair, high seek movement)."
+        },
+        {
+          "name": "SSTF (Shortest Seek Time First)",
+          "behavior": "Picks nearest cylinder from current head position (low seek, may cause starvation)."
+        },
+        {
+          "name": "SCAN (Elevator) & C-SCAN",
+          "behavior": "Head sweeps end-to-end servicing requests; C-SCAN provides uniform wait time by wrapping back without servicing return sweep."
+        }
+      ],
+      "exampleCode": "#!/bin/bash\n# Count lines containing 'ERROR' in log files passed as CLI args\nif [ $# -eq 0 ]; then\n  echo \"Usage: $0 <logfile>\" ; exit 1\nfi\ngrep -i \"ERROR\" \"$1\" | wc -l\necho \"Exit code: $?\"",
+      "examTips": [
+        "In UNIX, everything is a file; `fork()` returns `0` to the child process and the child's PID (`>0`) to the parent process.",
+        "In `chmod 640 file.txt`: Owner=`rw-` (4+2=6), Group=`r--` (4), Others=`---` (0)."
       ]
     }
   ]

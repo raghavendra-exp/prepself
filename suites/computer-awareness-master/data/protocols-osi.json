@@ -1,6 +1,6 @@
 {
   "module": "OSI Reference Model, TCP/IP & Protocols",
-  "version": "2026.1",
+  "version": "2026.2",
   "osiLayers": [
     {
       "layer": 7,
@@ -324,5 +324,42 @@
       "transport": "TCP",
       "desc": "Remote Desktop Protocol (Microsoft Windows Remote Desktop)"
     }
-  ]
+  ],
+  "subnetting_cidr_worked": {
+    "overview": "Classless Inter-Domain Routing (CIDR) replaces fixed Class A/B/C boundaries with variable prefix lengths `/n` (`n` network bits, `32 - n` host bits).",
+    "key_formulas": [
+      {
+        "metric": "Subnets Created (from borrowed b bits)",
+        "formula": "2^b subnets"
+      },
+      {
+        "metric": "Usable Hosts per Subnet (h host bits)",
+        "formula": "2^h - 2 (minus Network ID and Broadcast ID)"
+      },
+      {
+        "metric": "Block Size (Step in interesting octet)",
+        "formula": "256 - Subnet_Mask_Octet_Value"
+      }
+    ],
+    "worked_example": "Given IP 192.168.10.75/26:\n1) Mask = 255.255.255.192 (since /26 = 24 + 2 bits -> 128+64 = 192)\n2) Host bits h = 32 - 26 = 6 -> Usable hosts = 2^6 - 2 = 62\n3) Block size = 256 - 192 = 64 -> Subnets: .0, .64, .128, .192\n4) 75 lies in .64 – .127 block:\n   Network ID = 192.168.10.64 | First Host = .65 | Last Host = .126 | Broadcast = .127"
+  },
+  "tcp_dhcp_dns_sockets": {
+    "tcp_connection": "3-Way Handshake establishes full-duplex connection: Client sends SYN(seq=x) -> Server sends SYN-ACK(seq=y, ack=x+1) -> Client sends ACK(ack=y+1). Teardown uses 4-step FIN/ACK.",
+    "dhcp_dora": "Dynamic Host Configuration Protocol assigns IP automatically over UDP Ports 67/68 via 4 steps: D-Discover (Broadcast) -> O-Offer -> R-Request -> A-Acknowledge.",
+    "dns_records": [
+      {
+        "record": "A / AAAA",
+        "purpose": "Maps hostname -> IPv4 (32-bit) / IPv6 (128-bit) address"
+      },
+      {
+        "record": "CNAME / MX",
+        "purpose": "CNAME: Alias domain to canonical domain | MX: Mail Exchange server priority"
+      },
+      {
+        "record": "NS / PTR / TXT",
+        "purpose": "NS: Authoritative Nameserver | PTR: Reverse IP-to-name | TXT: SPF/DKIM verification"
+      }
+    ],
+    "socket_programming_flow": "TCP Server lifecycle: socket() -> bind(IP, Port) -> listen() -> accept() -> recv()/send() -> close(). Client lifecycle: socket() -> connect() -> send()/recv() -> close()."
+  }
 }

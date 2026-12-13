@@ -1,6 +1,6 @@
 {
-  "module": "Database Management Systems (DBMS) & SQL",
-  "version": "2026.2",
+  "module": "DBMS, ER Model, Normalization (1NF–5NF), SQL & Concurrency",
+  "version": "2026.3",
   "sections": [
     {
       "id": "dbms-fundamentals",
@@ -247,6 +247,107 @@
         "Aggregate functions (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`) ignore NULL values (except `COUNT(*)` which counts all rows).",
         "You cannot use `WHERE` with aggregate conditions like `WHERE AVG(sal) > 50000` — always use `HAVING` after `GROUP BY`.",
         "In Normalization: 2NF removes Partial Dependency, 3NF removes Transitive Dependency, 4NF removes Multi-Valued Dependency."
+      ]
+    },
+    {
+      "id": "er-relational-algebra",
+      "title": "ER Modeling & Relational Algebra Operators",
+      "hindiTitle": "ER मॉडलिंग एवं रिलेशनल अलजेब्रा",
+      "overview": "ER (Entity-Relationship) diagrams map real-world entities into relational schemas; Relational Algebra defines procedural query execution beneath SQL.",
+      "erConcepts": [
+        {
+          "symbol": "Rectangle / Double Rectangle",
+          "meaning": "Strong Entity (has own Primary Key) / Weak Entity (depends on Owner via Identifying Relationship, uses Partial Key/Discriminator)."
+        },
+        {
+          "symbol": "Oval / Dashed Oval / Double Oval",
+          "meaning": "Attribute / Derived Attribute (e.g. Age from DOB) / Multivalued Attribute (stored as separate table!)."
+        },
+        {
+          "symbol": "Diamond & Cardinalities",
+          "meaning": "1:1, 1:N (merge foreign key onto N-side!), M:N (ALWAYS creates a separate Junction Table with composite key!)."
+        }
+      ],
+      "relationalAlgebra": [
+        {
+          "operator": "Select (σ)",
+          "symbol": "σ_condition(R)",
+          "role": "Horizontal row filter (equivalent to SQL `WHERE`)."
+        },
+        {
+          "operator": "Project (π)",
+          "symbol": "π_cols(R)",
+          "role": "Vertical column projection; eliminates duplicate tuples (like SQL `SELECT DISTINCT`)."
+        },
+        {
+          "operator": "Cartesian Product (×) & Join (⋈)",
+          "symbol": "R ⋈ S",
+          "role": "Combines tuples across relations matching join attributes."
+        },
+        {
+          "operator": "Division (÷)",
+          "symbol": "R ÷ S",
+          "role": "Answers 'for ALL' queries (e.g. students enrolled in ALL courses)."
+        }
+      ]
+    },
+    {
+      "id": "worked-normalization-plsql",
+      "title": "4NF/5NF Normalization, Views, Triggers, Cursors & PL/SQL",
+      "hindiTitle": "सामान्यीकरण (4NF/5NF), व्यू, ट्रिगर एवं PL/SQL",
+      "overview": "Advanced RDBMS rules for Oracle, MySQL, SQL Server, Sybase & Postgres as tested in UPPSC Programmer Grade-2.",
+      "advancedNormalForms": [
+        {
+          "form": "BCNF",
+          "rule": "For every functional dependency X -> Y, X MUST be a super key. Lossless join is ALWAYS achievable, dependency preservation not always."
+        },
+        {
+          "form": "4NF (Fourth Normal Form)",
+          "rule": "Must be in BCNF + zero non-trivial Multi-Valued Dependencies (`A ->-> B`)."
+        },
+        {
+          "form": "5NF (Project-Join NF)",
+          "rule": "Eliminates Join Dependencies so splitting tables loses no information on lossless re-join."
+        }
+      ],
+      "databaseObjects": [
+        {
+          "object": "View (Virtual Table)",
+          "desc": "Stored SQL SELECT query; restricts column visibility and simplifies complex joins without duplicating physical storage."
+        },
+        {
+          "object": "Trigger",
+          "desc": "Stored procedural block firing AUTOMATICALLY on `BEFORE/AFTER INSERT/UPDATE/DELETE` events (audit trails, validation)."
+        },
+        {
+          "object": "Cursor & Stored Procedure",
+          "desc": "Cursor steps row-by-row through a SELECT result set (`OPEN -> FETCH -> CLOSE`); Procedures execute precompiled server-side SQL+logic."
+        }
+      ],
+      "exampleCode": "-- PL/SQL Audit Trigger Example\nCREATE OR REPLACE TRIGGER trg_emp_audit\nBEFORE UPDATE ON employees\nFOR EACH ROW\nBEGIN\n  INSERT INTO emp_audit(emp_id, old_sal, new_sal, changed_at)\n  VALUES (:OLD.emp_id, :OLD.salary, :NEW.salary, SYSDATE);\nEND;"
+    },
+    {
+      "id": "concurrency-2pl-bplus",
+      "title": "Concurrency Control (Serializability & 2PL) and B+ Tree Indexing",
+      "hindiTitle": "कनकरेंसी नियंत्रण (2PL) एवं B+ ट्री इंडेक्सिंग",
+      "overview": "How RDBMS engines prevent Dirty Reads, Lost Updates, and Phantom Reads while keeping disk lookups O(log N).",
+      "concurrencyTopics": [
+        {
+          "topic": "Schedule Anomalies",
+          "detail": "Dirty Read (W-R uncommitted), Unrepeatable Read (R-W-R), Lost Update (W-W), Phantom Read (new rows matching WHERE)."
+        },
+        {
+          "topic": "Conflict Serializability",
+          "detail": "A schedule is Conflict Serializable iff its Precedence (Serialization) Graph has NO CYCLES."
+        },
+        {
+          "topic": "Two-Phase Locking (2PL)",
+          "detail": "Growing Phase (acquire locks only) -> Shrinking Phase (release locks only). Guarantees conflict serializability; Strict 2PL holds Exclusive locks until COMMIT (prevents cascading aborts)."
+        },
+        {
+          "topic": "B-Tree vs B+ Tree",
+          "detail": "B-Tree stores data pointers in ALL nodes; B+ Tree stores data/record pointers ONLY in linked Leaf Nodes, boosting internal branching factor and fast range scans!"
+        }
       ]
     }
   ]

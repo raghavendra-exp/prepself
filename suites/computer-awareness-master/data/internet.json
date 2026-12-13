@@ -1,6 +1,6 @@
 {
   "module": "Internet, Web Technologies & Cloud Computing",
-  "version": "2026.2",
+  "version": "2026.3",
   "sections": [
     {
       "id": "internet-milestones",
@@ -349,6 +349,59 @@
       "examTips": [
         "REST HTTP Methods: GET (Read - idempotent), POST (Create), PUT (Full Replace - idempotent), PATCH (Partial Update), DELETE (Remove).",
         "DTD stands for Document Type Definition (defines legal elements and attributes in an XML document)."
+      ]
+    },
+    {
+      "id": "server-side-auth-web",
+      "title": "Server-Side Web (Apache/IIS/PHP/ASP/.NET) & Session Auth",
+      "hindiTitle": "सर्वर-साइड वेब तकनीक, कुकीज़, सेशन और JWT",
+      "overview": "Covers server-side web execution environments tested in UPPSC/technical syllabi: web servers (Apache HTTP Server, Nginx, Microsoft IIS), server scripting (PHP, ASP.NET, Node.js, JSP), and state management.",
+      "webServersAndScripting": [
+        {
+          "component": "Apache HTTP / Nginx (Linux)",
+          "desc": "Open-source reverse proxy / HTTP servers serving static assets and forwarding dynamic scripts (PHP-FPM, Python WSGI, Node.js)."
+        },
+        {
+          "component": "Microsoft IIS & ASP.NET",
+          "desc": "Windows-native Web Server tightly integrated with .NET CLR and Active Server Pages (ASP/ASP.NET Core)."
+        },
+        {
+          "component": "Server-Side vs Client-Side",
+          "desc": "Client-side (HTML/CSS/JS) runs in user browser and cannot protect DB secrets; Server-side (PHP/ASP/Node/Java) executes on host server and emits HTML/JSON."
+        }
+      ],
+      "authMechanisms": [
+        {
+          "type": "Cookies vs Sessions",
+          "desc": "Cookies store small key-value data (<=4KB) in the client browser (`HttpOnly`, `Secure`, `SameSite`). Sessions store state on server and only pass a `SessionID` cookie."
+        },
+        {
+          "type": "JWT (JSON Web Token)",
+          "desc": "Stateless signed token (`Header.Payload.Signature`) sent in `Authorization: Bearer <token>` header for REST APIs."
+        }
+      ]
+    },
+    {
+      "id": "virtualization-containers",
+      "title": "Virtualization Hypervisors, Docker Containers & DevOps",
+      "hindiTitle": "वर्चुअलाइजेशन, हाइपरवाइजर और डॉकर कंटेनर",
+      "overview": "Explains how cloud providers partition bare-metal datacenters into elastic compute units.",
+      "comparison": [
+        {
+          "tech": "Type-1 (Bare-Metal) Hypervisor",
+          "examples": "VMware ESXi, KVM, Microsoft Hyper-V",
+          "architecture": "Runs directly on physical hardware (used in AWS/Azure datacenters)."
+        },
+        {
+          "tech": "Type-2 (Hosted) Hypervisor",
+          "examples": "VirtualBox, VMware Workstation",
+          "architecture": "Runs on top of a host OS (higher overhead)."
+        },
+        {
+          "tech": "Containers (Docker / Kubernetes)",
+          "examples": "Docker Engine, containerd",
+          "architecture": "Shares host OS kernel via Linux Namespaces & cgroups; boots in milliseconds vs minutes for full Guest OS VMs."
+        }
       ]
     }
   ]

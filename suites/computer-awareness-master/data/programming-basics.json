@@ -1,6 +1,6 @@
 {
-  "module": "Programming Basics, Languages & Data Structures",
-  "version": "2026.2",
+  "module": "C, C++, Java, Python, Data Structures & Algorithms",
+  "version": "2026.3",
   "sections": [
     {
       "id": "language-generations",
@@ -253,6 +253,59 @@
         "Worst-case time of searching an unbalanced (skewed) BST is O(N); balanced AVL/Red-Black tree guarantees O(log N).",
         "Merge Sort guarantees O(N log N) in Best, Average & Worst cases (stable, O(N) space); Quick Sort is O(N log N) average but O(N^2) worst case."
       ]
+    },
+    {
+      "id": "c-advanced-precedence-strings",
+      "title": "C Operator Precedence, Pointer Declarations & String Library",
+      "hindiTitle": "C ऑपरेटर प्राथमिकता, पॉइंटर्स और स्ट्रिंग फ़ंक्शन",
+      "overview": "High-yield C language reference rules for tracing tricky MCQs and code snippets.",
+      "cDeclarations": [
+        {
+          "decl": "int *p[5];",
+          "meaning": "Array of 5 pointers to int (`[]` has higher precedence than `*`)."
+        },
+        {
+          "decl": "int (*p)[5];",
+          "meaning": "Pointer to an array of 5 ints (`()` binds `*` to `p` first)."
+        },
+        {
+          "decl": "int (*fp)(int, int);",
+          "meaning": "Function pointer accepting 2 ints and returning int (used in callbacks like `qsort`)."
+        },
+        {
+          "decl": "strlen(s) vs sizeof(s)",
+          "meaning": "For `char s[] = \"UPPSC\";`: `strlen(s)` = 5 (excludes null byte), `sizeof(s)` = 6 (includes `\\0`)."
+        }
+      ],
+      "examTips": [
+        "Precedence order (High -> Low): `() [] -> .` > Unary (`++ -- * & sizeof !`) > Arithmetic (`* / %` then `+ -`) > Shift (`<< >>`) > Relational (`< <= > >=`) > Equality (`== !=`) > Bitwise (`&` then `^` then `|`) > Logical (`&&` then `||`) > Ternary (`?:`) > Assignment (`=`) > Comma (`,`).",
+        "`&&` and `||` perform short-circuit evaluation: in `a && b`, if `a` is false, `b` is never evaluated (even if `b` has `x++`!)."
+      ]
+    },
+    {
+      "id": "dsa-avl-heaps-dijkstra-dp",
+      "title": "AVL Trees, Heaps, Shortest Paths (Dijkstra/Floyd) & DP vs Greedy",
+      "hindiTitle": "AVL ट्री, हीप, Dijkstra एवं डायनेमिक प्रोग्रामिंग",
+      "overview": "Advanced DSA concepts tested in UPPSC Programmer Grade-2 and software engineering exams.",
+      "advancedDsa": [
+        {
+          "topic": "AVL Balanced BST",
+          "detail": "Balance Factor = Height(Left) - Height(Right) must be in `{-1, 0, +1}`. Imbalance fixed via LL, RR, LR, RL rotations in O(1) after O(log N) search."
+        },
+        {
+          "topic": "Binary Heap & Priority Queue",
+          "detail": "Complete Binary Tree stored in an array (`parent=(i-1)/2`, `left=2i+1`, `right=2i+2`). Build-Heap runs in **O(N)**; Extract-Max/Insert runs in **O(log N)**."
+        },
+        {
+          "topic": "Shortest Paths & MST",
+          "detail": "Dijkstra: Greedy single-source O((V+E) log V), fails on negative edge weights. Bellman-Ford: handles negative weights & detects negative cycles O(VE). Floyd-Warshall: All-pairs O(V^3). Prim & Kruskal: Minimum Spanning Tree (Greedy)."
+        },
+        {
+          "topic": "Greedy vs Dynamic Programming",
+          "detail": "Greedy makes locally optimal choice without revisiting (Fractional Knapsack, Huffman, Kruskal). DP solves overlapping subproblems bottom-up/top-down (0/1 Knapsack, LCS, Matrix Chain Multiplication)."
+        }
+      ],
+      "exampleCode": "// Dijkstra Idea: Min-Heap extracts nearest unvisited vertex u, relaxes edges (u,v):\nif (dist[u] + weight(u,v) < dist[v]) {\n    dist[v] = dist[u] + weight(u,v);\n    minHeap.push({dist[v], v});\n}"
     }
   ]
 }

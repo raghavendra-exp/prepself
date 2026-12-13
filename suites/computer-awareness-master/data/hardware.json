@@ -1,6 +1,6 @@
 {
   "title": "Computer Hardware Architecture & Peripherals",
-  "version": "2026.09",
+  "version": "2026.2",
   "cpu": {
     "title": "Central Processing Unit (CPU) - The Brain of Computer",
     "speed_measurement": "Gigahertz (GHz) or Clock Cycles per second. Earlier: Megahertz (MHz).",
@@ -161,5 +161,77 @@
         "facts": "Specialized vector graphics output device using automated pens/knives to draw high-precision large architectural blueprints, engineering CAD drawings, and maps."
       }
     ]
+  },
+  "instruction_formats_and_addressing": {
+    "overview": "Machine instructions specify an Opcode (operation) and Operands (addresses/registers). Instructions follow Fetch -> Decode -> Execute -> Memory -> Writeback phases.",
+    "instruction_types": [
+      {
+        "format": "3-Address",
+        "example": "ADD R1, R2, R3 (R1 <- R2 + R3)",
+        "architecture": "General Register Machine (shorter program, longer instruction word)"
+      },
+      {
+        "format": "1-Address",
+        "example": "ADD X (AC <- AC + M[X])",
+        "architecture": "Accumulator-based CPU"
+      },
+      {
+        "format": "0-Address",
+        "example": "ADD (Pops top 2 from Stack, pushes sum)",
+        "architecture": "Stack-organized Machine"
+      }
+    ],
+    "addressing_modes": [
+      {
+        "mode": "Immediate",
+        "rule": "Operand value is inside the instruction itself (`MOV R1, #5`). Fastest, 0 memory reads."
+      },
+      {
+        "mode": "Direct (Absolute)",
+        "rule": "Instruction holds the memory address of operand (`EA = A`). 1 memory access."
+      },
+      {
+        "mode": "Indirect",
+        "rule": "Instruction holds address of a pointer that holds operand's address (`EA = M[A]`). Used for pointers (`*ptr`)."
+      },
+      {
+        "mode": "Register / Register Indirect",
+        "rule": "Operand is in CPU register (`R1`) or pointed to by register (`M[R1]`)."
+      },
+      {
+        "mode": "Indexed / Base-Register",
+        "rule": "`EA = Base + Index/Displacement`. Essential for array indexing (`arr[i]`) and relocatable code."
+      }
+    ]
+  },
+  "pipelining_and_dma": {
+    "pipelining_concepts": "5-stage instruction pipeline (IF, ID, EX, MEM, WB) overlaps multiple instructions concurrently. Ideal speedup of a k-stage pipeline = k (CPI approaches 1).",
+    "pipeline_hazards": [
+      {
+        "hazard": "Structural Hazard",
+        "cause": "Two instructions need same hardware resource simultaneously (solved by separate I-Cache and D-Cache — Harvard principle)."
+      },
+      {
+        "hazard": "Data Hazard",
+        "cause": "RAW (Read After Write - true dependency), WAR (anti), WAW (output). Mitigated by Operand Forwarding or Stalls (Bubbles)."
+      },
+      {
+        "hazard": "Control (Branch) Hazard",
+        "cause": "Conditional jumps alter PC. Mitigated by Branch Prediction and Delayed Branching."
+      }
+    ],
+    "risc_vs_cisc": [
+      {
+        "aspect": "Instruction Set & Length",
+        "RISC": "Small, fixed-length instructions (ARM, RISC-V)",
+        "CISC": "Large, variable-length microcoded instructions (x86/x64)"
+      },
+      {
+        "aspect": "Memory Access & Registers",
+        "RISC": "Load/Store only; 32+ registers; single-cycle execution",
+        "CISC": "Memory-to-memory arithmetic allowed; fewer registers"
+      }
+    ],
+    "interrupts_and_dma": "DMA (Direct Memory Access) controller transfers bulk blocks between I/O device and RAM WITHOUT continuous CPU intervention (Cycle Stealing / Burst Mode), raising an interrupt only at completion."
   }
 }

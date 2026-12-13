@@ -1,6 +1,18 @@
 {
   "presets": [
     {
+      "id": "uppsc-programmer-grade-2-mock",
+      "title": "UPPSC PCS Programmer Grade-2 (CS & IT 50-Q Mock)",
+      "badge": "UPPSC Grade-2",
+      "description": "Official Part A CS/IT simulation: 50 technical questions (100 marks, 70 minutes, +2 / -0.67 negative marking) covering C/C++/DSA, DBMS/SQL, OS, Networks, Web & Software Engg.",
+      "questionCount": 50,
+      "durationMinutes": 70,
+      "marksPerQuestion": 2.0,
+      "negativeMark": 0.67,
+      "filter": "uppsc-programmer",
+      "difficulty": "Technical"
+    },
+    {
       "id": "rrb-full-mains-1",
       "title": "IBPS RRB Clerk Mains Full Mock 1",
       "badge": "Full Exam Level",

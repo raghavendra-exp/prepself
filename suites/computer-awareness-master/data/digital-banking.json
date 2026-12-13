@@ -136,6 +136,26 @@
           "detail": "Zero liability for customer if fraudulent unauthorized electronic transaction is reported within 3 working days."
         }
       ]
+    },
+    {
+      "id": "egovernance-nic-it",
+      "title": "Indian e-Governance IT Infrastructure (NIC, MeghRaj, DigiLocker & MIS)",
+      "hindiTitle": "भारत में ई-गवर्नेंस IT संरचना (NIC, मेघरज, डिजिलॉकर)",
+      "overview": "Essential public-sector IT knowledge relevant for UPPSC Programmer Grade-2 (State Planning, Finance, Directorate MIS) and banking exams.",
+      "platforms": [
+        {
+          "name": "NICNET & MeghRaj (GI Cloud)",
+          "desc": "National Informatics Centre backbone connecting Central/State secretariats and hosting government cloud portals."
+        },
+        {
+          "name": "DigiLocker & API Setu",
+          "desc": "India Stack digital document vault issuing cryptographically verifiable e-Aadhaar, PAN, marksheets & driving licenses."
+        },
+        {
+          "name": "PFMS & IFMS (Treasury/Finance)",
+          "desc": "Public Financial Management System / Integrated Financial Management System automating DBT transfers and treasury accounting via RDBMS."
+        }
+      ]
     }
   ]
 }

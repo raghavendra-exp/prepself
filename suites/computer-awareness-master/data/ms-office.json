@@ -266,6 +266,31 @@
         "Shortcut to insert a NEW SLIDE is Ctrl + M (NOT Ctrl+N, which opens a new presentation file). Extremely common trap!",
         "Shortcut to duplicate current slide is Ctrl + D."
       ]
+    },
+    {
+      "id": "ms-access",
+      "name": "Microsoft Access (Desktop RDBMS)",
+      "hindiName": "माइक्रोसॉफ्ट एक्सेस (RDBMS)",
+      "role": "Desktop relational database bundling Jet/ACE SQL storage engine with GUI Forms, Queries, Reports & VBA Macros (.accdb / .mdb).",
+      "defaultExt": ".accdb (legacy .mdb)",
+      "coreObjects": [
+        {
+          "object": "Tables",
+          "desc": "Store raw data in Rows (Records) and Columns (Fields) with Primary Keys & Data Types (Short Text <=255 chars, Long Text, Number, AutoNumber, Currency)."
+        },
+        {
+          "object": "Queries",
+          "desc": "Select, Parameter, Crosstab & Action queries (Update/Append/Delete/Make-Table) backed by Jet SQL."
+        },
+        {
+          "object": "Forms & Reports",
+          "desc": "Forms simplify data entry; Reports format printable summaries and grouped totals."
+        }
+      ],
+      "examTips": [
+        "Short Text data type in MS Access holds up to 255 characters; AutoNumber automatically increments unique IDs (often used as Primary Key).",
+        "In Excel, VLOOKUP searches ONLY the leftmost column of a range (fixed by newer XLOOKUP and INDEX+MATCH)."
+      ]
     }
   ]
 }
