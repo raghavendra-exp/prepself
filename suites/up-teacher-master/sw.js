@@ -1,10 +1,10 @@
 // Service Worker for UP Teacher Master Offline PWA Caching
-const CACHE_NAME = 'up-teacher-master-v6';
+const CACHE_NAME = 'up-teacher-master-v7';
 const ASSETS_TO_CACHE = [
-  '/up-teacher-master/',
-  '/up-teacher-master/index.html',
-  '/up-teacher-master/manifest.json',
-  '/up-teacher-master/favicon.svg'
+  './',
+  './index.html',
+  './manifest.json',
+  './favicon.svg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -59,7 +59,7 @@ self.addEventListener('fetch', (event) => {
           return networkResponse;
         })
         .catch(() => {
-          return caches.match('/up-teacher-master/index.html') || caches.match('./index.html');
+          return caches.match('./index.html');
         })
     );
     return;
