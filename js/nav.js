@@ -140,6 +140,13 @@
     "tags": "computer awareness keyboard shortcuts networking cyber security rrb rbi"
   },
   {
+    "title": "UPPSC Programmer Grade-2 (Syllabus, Notes & PYQs)",
+    "sub": "85 Qs / 170 Marks Pattern, C/C++/DS/DBMS/OS/CN Notes & Solved PYQs",
+    "href": "modules/uppsc-programmer-grade-2.html",
+    "cat": "state",
+    "tags": "uppsc programmer grade 2 syllabus notes study material pyq dbms sql c c++ operating system networking"
+  },
+  {
     "title": "UPSC GS-IV Ethics Master (Ready-Made Module)",
     "sub": "Ethical Reasoning Lab, 50+ Dilemma Case Studies & Probity",
     "href": "modules/gs4.html",
