@@ -1,5 +1,5 @@
 // UPSSSC PET MASTER - Progressive Web App Service Worker (Network-First Strategy)
-const CACHE_NAME = 'upsssc-pet-master-v5';
+const CACHE_NAME = 'upsssc-pet-master-v6';
 
 const CORE_ASSETS = [
   './',

@@ -1,5 +1,5 @@
 // Service Worker for UP Teacher Master Offline PWA Caching
-const CACHE_NAME = 'up-teacher-master-v5';
+const CACHE_NAME = 'up-teacher-master-v6';
 const ASSETS_TO_CACHE = [
   '/up-teacher-master/',
   '/up-teacher-master/index.html',

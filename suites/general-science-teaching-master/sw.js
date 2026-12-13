@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gst-master-v2';
+const CACHE_NAME = 'gst-master-v3';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

@@ -9,10 +9,12 @@ A comprehensive, static, data-driven, interactive historical atlas and UPSC GS-1
 ├── index.html          Home page (hero, journey rail, period grid, featured events/women, module showcases)
 ├── timeline.html        Master interactive timeline (filterable, expandable, click-to-detail)
 ├── map.html             Interactive Historical Atlas & Archaeological Map Lab (Calibrated Google Maps Engine)
-├── practice.html        All-India Practice Hub (5,060+ Prelims MCQs & 245+ Mains Frameworks for UPSC, UPPSC, RO/ARO, Bank, RRB)
-├── art-culture.html     Indian Heritage & Culture Hub (Art Forms, Literature, Architecture & Comparisons)
-├── society.html         Indian Society Hub (Diversity, Women, Demography, Poverty, Urbanization, Globalization)
-├── books.html           The 27 Canonical Textbooks & Compendiums Study Hub (NCERT, RS Sharma, Satish Chandra, Spectrum, Ahuja, BL Grover, James Tod, Harari, Gandhi, Pratik Nayak, Basham, SC Dube, Ishani Pandya, Ghatna Chakra, Banking Awareness, RRB Archive, UP Special)
+├── practice.html        All-India Practice Hub (8,229+ Prelims MCQs & 287 Mains PYQ Frameworks for UPSC, UPPSC, RO/ARO, Bank, RRB)
+├── revision.html        Complete Quick Revision & Pointer Notes Hub (128 Modules across Ancient, Medieval & Modern + 62 Comparison Matrices + 3 SVG Blueprints)
+├── syllabus.html        Master Examination Syllabus & GS-1 Mind Map Hub (UPSC, UPPSC, RO/ARO, RRB NTPC, Banking)
+├── art-culture.html     Indian Heritage & Culture Hub (Art Forms, Classical Dances, Puppetry, Rock-Cut Caves, Instruments & Visual Blueprints)
+├── society.html         Indian Society Hub (Diversity, Women, Demography, Poverty, Urbanization, Globalization, Caste-Class & Tribal Paradigms)
+├── books.html           The 29 Canonical Textbooks & Compendiums Study Hub (NCERT, RS Sharma, Poonam Dalal Dahiya, PMF IAS, Satish Chandra, Spectrum, Bipan Chandra, Ahuja, BL Grover, James Tod, Harari, Gandhi, Pratik Nayak, Basham, SC Dube, Ishani Pandya, Ghatna Chakra, Banking Awareness, RRB Archive, UP Special)
 ├── up-history.html      Dedicated Uttar Pradesh Track (UPPSC GS-5 & 6)
 ├── period.html          Single dynamic template — renders any of 85 periods via ?id=<period-id>
 ├── themes.html          Thematic index (Polity, War, Religion, Economy, Society, Women, Art, Science, Foreign)
@@ -205,4 +207,4 @@ The platform integrates deep, exhaustive knowledge extracted from the canonical 
    - **Banking Examinations (IBPS PO/Clerk, SBI PO, RBI Grade B)**: 700 questions grounded in financial history, Pre-Independence banking (Bank of Hindostan 1770, Presidency Banks, Imperial Bank 1921, PNB 1894), Reserve Bank of India history (Hilton Young Commission 1926, RBI Act 1934, nationalization 1949), SBI Act 1955 (Gorwala Committee), Bank Nationalization waves (1969 & 1980), Regional Rural Banks (Prathama Bank 1975), NABARD (1982), and reform committees (Narasimham I & II, Urjit Patel, Nachiket Mor, Bimal Jalan).
    - **Railway Recruitment Board (RRB NTPC, Group D, ALP, JE)**: 720 questions covering Indian Railway heritage (16 April 1853 first train, 1925 first electric train, Acworth Committee 1924 Rail Budget separation, Kolkata Metro 1984, Fairy Queen, UNESCO Mountain Railways), ancient/medieval dynasties, founders and capitals, decisive historical battles (Tarain, Panipat, Plassey, Buxar, Talikota, Haldighati), historic slogans, and classical authors/travelers.
 
-This massive synthesis expands the practice repository to **5,060+ statement-based & factual Prelims MCQs** and **245 analytical Mains model answer frameworks** (**5,305 total questions**), alongside **27 Canonical Master Textbooks and Examination Archives** in `books.html`.
+This massive synthesis expands the practice repository to **8,229 statement-based & factual Prelims MCQs** and **287 analytical Mains PYQ & model answer frameworks** (**8,516 total questions**), alongside **128 Quick Revision Pointer Modules & 62 Comparison Matrices** in `revision.html`, and **29 Canonical Master Textbooks and Examination Archives** in `books.html`.

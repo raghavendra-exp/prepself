@@ -61,7 +61,8 @@ const SUBJECT_TABS = [
   { id: 'up', label: 'UP History', icon: '🏛️', href: 'up-history.html' },
   { id: 'map', label: 'Map Lab', icon: '🗺️', href: 'map.html' },
   { id: 'practice', label: 'UPSC Hub', icon: '🎯', href: 'practice.html', badge: '8k+ Qs' },
-  { id: 'books', label: '27 Books', icon: '📚', href: 'books.html', badge: '27 Books' },
+  { id: 'books', label: '29 Books', icon: '📚', href: 'books.html', badge: '29 Books' },
+  { id: 'revision', label: 'Quick Revision', icon: '⚡', href: 'revision.html', badge: '128 Topics' },
   { id: 'themes', label: 'Themes', icon: '🏷️', href: 'themes.html' },
   { id: 'people', label: 'People', icon: '👤', href: 'people.html' },
   { id: 'women', label: 'Women', icon: '👑', href: 'women.html' },
@@ -75,13 +76,14 @@ const PAGE_TITLE_MAP = {
   'practice.html': 'UPSC Hub',
   'art-culture.html': 'Art & Culture',
   'society.html': 'Indian Society',
-  'books.html': '27 Books',
+  'books.html': '29 Books',
   'up-history.html': 'UP History',
   'themes.html': 'Themes',
   'people.html': 'People',
   'women.html': 'Women in History',
   'graph.html': 'Knowledge Graph',
   'about.html': 'About',
+  'revision.html': 'Quick Revision Notes',
   'search.html': 'Search',
   'syllabus.html': 'Exam Syllabus',
   'period.html': 'Period Detail'
@@ -99,11 +101,12 @@ function renderNav(active){
     { href: 'art-culture.html', label: 'Art & Culture', badge: 'New' },
     { href: 'map.html', label: 'Map Lab' },
     { href: 'practice.html', label: 'UPSC Hub', badge: '8k+' },
-    { href: 'books.html', label: '27 Books' }
+    { href: 'books.html', label: '29 Books' }
   ];
 
   // Secondary hubs for "More ▾" dropdown
   const moreItems = [
+    { href: 'revision.html', label: 'Pointer Notes & Quick Revision', desc: '128 high-yield topics & 62 comparison matrices', icon: '⚡' },
     { href: 'syllabus.html', label: 'Exam Syllabus Hub', desc: 'UPSC, UPPSC, RO/ARO & RRB tracks', icon: '📋' },
     { href: 'society.html', label: 'Indian Society', desc: 'Salient features, diversity & issues', icon: '👥' },
     { href: 'up-history.html', label: 'UP History (UPPSC)', desc: 'Uttar Pradesh history, art & heritage', icon: '🏛️' },
@@ -112,7 +115,7 @@ function renderNav(active){
     { href: 'women.html', label: 'Women in History', desc: 'Rulers, scholars & freedom fighters', icon: '👑' },
     { href: 'graph.html', label: 'Knowledge Graph', desc: 'Computed graph of people & events', icon: '🕸️' },
     { href: 'search.html', label: 'Search Atlas', desc: 'Full-text index & era filters', icon: '🔍' },
-    { href: 'about.html', label: 'Sources & Method', desc: '27 Canonical books & methodology', icon: 'ℹ️' }
+    { href: 'about.html', label: 'Sources & Method', desc: '29 Canonical books & methodology', icon: 'ℹ️' }
   ];
 
   const isMoreActive = moreItems.some(item => item.href === active);
@@ -439,10 +442,15 @@ function renderSidebar(active){
             <span class="sb-text">UPSC Practice Hub</span>
             <span class="sb-badge badge-count">8,160+ Qs</span>
           </a>
-          <a href="books.html" class="sb-nav-item" data-id="books" data-alt="textbooks,ncert,books,standard" role="tab">
+          <a href="books.html" class="sb-nav-item" data-id="books" data-alt="textbooks,ncert,books,standard,poonam,pmf" role="tab">
             <span class="sb-icon">📚</span>
-            <span class="sb-text">27 Textbooks Hub</span>
-            <span class="sb-badge badge-count">27 Books</span>
+            <span class="sb-text">29 Textbooks Hub</span>
+            <span class="sb-badge badge-count">29 Books</span>
+          </a>
+          <a href="revision.html" class="sb-nav-item" data-id="revision" data-alt="pointer,notes,revision,comparison,tables,ancient,medieval,modern" role="tab">
+            <span class="sb-icon">⚡</span>
+            <span class="sb-text">Quick Revision Hub</span>
+            <span class="sb-badge badge-new">128 Notes</span>
           </a>
           <a href="books.html#pdf-vault" class="sb-nav-item sb-subtopic" data-id="pdf-vault" data-alt="pdf,download,ncert,epathshala,books,free" role="tab">
             <span class="sb-icon">📥</span>
@@ -671,7 +679,8 @@ function renderMobileDrawer(active){
     { href: 'society.html', label: 'Indian Society & Issues', icon: '👥', badge: 'New' },
     { href: 'map.html', label: 'Historical Map Lab', icon: '🗺️', badge: 'Atlas' },
     { href: 'practice.html', label: 'UPSC Practice Hub', icon: '🎯', badge: '8k+ Qs' },
-    { href: 'books.html', label: '27 Textbooks & Compendiums', icon: '📚', badge: '27 Books' },
+    { href: 'revision.html', label: 'Quick Revision & Pointers', icon: '⚡', badge: '128 Notes' },
+    { href: 'books.html', label: '29 Textbooks & Compendiums', icon: '📚', badge: '29 Books' },
     { href: 'syllabus.html', label: 'Exam Syllabus Hub', icon: '📋', badge: 'All Exams' },
     { href: 'up-history.html', label: 'Uttar Pradesh (UPPSC)', icon: '🏛️' },
     { href: 'themes.html', label: 'Themes Explorer', icon: '🏷️' },

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'defence-exams-v1';
+const CACHE_NAME = 'defence-exams-v3';
 const STATIC_ASSETS = [
   './',
   './index.html',

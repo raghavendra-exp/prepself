@@ -1,32 +1,32 @@
 [
   {
     "id": "upd-01",
-    "category": "important",
-    "date": "2026-09-25",
+    "category": "deadline",
+    "date": "2026-12-04",
     "title": {
-      "en": "SSC CGL 2026 Tier-I Examination Schedule & Shift-wise Timings Announced",
-      "hi": "एसएससी सीजीएल 2026 टियर-I परीक्षा कार्यक्रम एवं शिफ्ट-वार समय घोषित"
+      "en": "SSC CPO Paper-II (Held Nov 28) Tentative Answer Key Released — Objection Window Open till Dec 7 (6 PM)",
+      "hi": "एसएससी सीपीओ पेपर-II (28 नवंबर को आयोजित) संभावित उत्तर कुंजी जारी — आपत्ति विंडो 7 दिसंबर शाम 6 बजे तक खुली"
     },
-    "exam": "cgl",
+    "exam": "cpo",
     "linkText": {
-      "en": "Read Official Schedule Notice",
-      "hi": "आधिकारिक कार्यक्रम नोटिस पढ़ें"
+      "en": "Check Answer Key on ssc.gov.in",
+      "hi": "ssc.gov.in पर उत्तर कुंजी देखें"
     },
     "url": "https://ssc.gov.in",
     "isOfficial": true
   },
   {
     "id": "upd-02",
-    "category": "deadline",
-    "date": "2026-09-20",
+    "category": "important",
+    "date": "2026-12-03",
     "title": {
-      "en": "SSC GD Constable 2026 Application Window Closing Soon - Apply Online at ssc.gov.in",
-      "hi": "एसएससी जीडी कांस्टेबल 2026 ऑनलाइन आवेदन अंतिम तिथि निकट - ssc.gov.in पर आवेदन करें"
+      "en": "SSC CHSL Tier-I 2026 Computer-Based Examination Underway (Dec 3 – Dec 31, 2026)",
+      "hi": "एसएससी सीएचएसएल टियर-I 2026 कंप्यूटर आधारित परीक्षा प्रारंभ (3 दिसंबर – 31 दिसंबर 2026)"
     },
-    "exam": "gd",
+    "exam": "chsl",
     "linkText": {
-      "en": "Direct Application Portal",
-      "hi": "सीधा आवेदन पोर्टल"
+      "en": "Download Admit Card / Shift Notice",
+      "hi": "प्रवेश पत्र / शिफ्ट नोटिस देखें"
     },
     "url": "https://ssc.gov.in",
     "isOfficial": true
@@ -34,15 +34,15 @@
   {
     "id": "upd-03",
     "category": "new",
-    "date": "2026-09-18",
+    "date": "2026-11-27",
     "title": {
-      "en": "SSC Annual Calendar 2026-2027 Released with Tentative Notification & CBE Dates",
-      "hi": "एसएससी वार्षिक कैलेंडर 2026-2027 संभावित अधिसूचना एवं परीक्षा तिथियों सहित जारी"
+      "en": "SSC MTS & Havaldar Final Vacancies Released: 8,859 Posts Confirmed (7,841 MTS + 1,018 Havaldar)",
+      "hi": "एसएससी एमटीएस एवं हवलदार अंतिम रिक्तियां जारी: 8,859 पद घोषित (7,841 एमटीएस + 1,018 हवलदार)"
     },
-    "exam": "all",
+    "exam": "mts",
     "linkText": {
-      "en": "View Official SSC Calendar PDF",
-      "hi": "आधिकारिक एसएससी कैलेंडर पीडीएफ देखें"
+      "en": "View Final Vacancy Notice",
+      "hi": "अंतिम रिक्ति नोटिस देखें"
     },
     "url": "https://ssc.gov.in",
     "isOfficial": true
@@ -50,12 +50,28 @@
   {
     "id": "upd-04",
     "category": "info",
-    "date": "2026-09-15",
+    "date": "2026-11-27",
     "title": {
-      "en": "SSC CHSL 2026 Tier-I Final Answer Keys with Candidate Response Sheets Uploaded",
-      "hi": "एसएससी सीएचएसएल 2026 टियर-I अंतिम उत्तर कुंजी एवं अभ्यर्थी रिस्पांस शीट अपलोड"
+      "en": "Annual Departmental Typing & Stenographer Skill Test 2026 Notice (Scheduled First Week of March 2027)",
+      "hi": "वार्षिक विभागीय टाइपिंग एवं आशुलिपिक कौशल परीक्षा 2026 नोटिस (मार्च 2027 के प्रथम सप्ताह में निर्धारित)"
     },
-    "exam": "chsl",
+    "exam": "stenographer",
+    "linkText": {
+      "en": "Read Official Skill Test Notice",
+      "hi": "कौशल परीक्षा नोटिस पढ़ें"
+    },
+    "url": "https://ssc.gov.in",
+    "isOfficial": true
+  },
+  {
+    "id": "upd-05",
+    "category": "info",
+    "date": "2026-11-19",
+    "title": {
+      "en": "SSC JE 2026 Paper-I Tentative Answer Key & Response Sheets Uploaded; Paper-I Result Awaited",
+      "hi": "एसएससी जेई 2026 पेपर-I संभावित उत्तर कुंजी व रिस्पांस शीट अपलोड; परिणाम प्रतीक्षित"
+    },
+    "exam": "je",
     "linkText": {
       "en": "Candidate Portal Login",
       "hi": "अभ्यर्थी पोर्टल लॉगिन"
@@ -64,17 +80,17 @@
     "isOfficial": true
   },
   {
-    "id": "upd-05",
+    "id": "upd-06",
     "category": "important",
-    "date": "2026-09-10",
+    "date": "2026-11-04",
     "title": {
-      "en": "Important Instructions for Candidates regarding Physical Efficiency Test (PET/PST) for CPO SI",
-      "hi": "सीपीओ एसआई हेतु शारीरिक दक्षता परीक्षा (PET/PST) के संबंध में महत्वपूर्ण निर्देश"
+      "en": "SSC CGL 2026 Tier-I Tentative Answer Key Released (Exams Held Sep 30–Oct 28); Result Awaited Dec 2026",
+      "hi": "एसएससी सीजीएल 2026 टियर-I संभावित उत्तर कुंजी जारी; परिणाम दिसंबर 2026 में संभावित"
     },
-    "exam": "cpo",
+    "exam": "cgl",
     "linkText": {
-      "en": "Read PET/PST Guidelines",
-      "hi": "पीईटी/पीएसटी दिशानिर्देश पढ़ें"
+      "en": "View CGL Result & Notice Tab",
+      "hi": "सीजीएल परिणाम व नोटिस टैब देखें"
     },
     "url": "https://ssc.gov.in",
     "isOfficial": true

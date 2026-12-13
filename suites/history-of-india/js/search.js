@@ -146,7 +146,9 @@ const Search = (() => {
       { title: 'Social Empowerment of Disadvantaged Groups', sub: 'Constitutional Rights & Affirmative Action', href: 'society.html#society-social-empowerment', text: 'social empowerment scheduled castes tribes sc st obc divyangjan transgender articles 14 15 16 17 21 poa act' },
       { title: 'Communalism, Regionalism & Secularism', sub: 'Sons of Soil, Bommai Ruling & UCC Debate', href: 'society.html#society-communalism-antidote', text: 'communalism regionalism sons of soil secularism principled distance sarva dharma sambhava uniform civil code ucc article 44 bommai' },
       // 11. Canonical Textbooks Hub
-      { title: 'The 15 Canonical Textbooks Study Hub', sub: 'Complete Exam Books Synthesis', href: 'books.html', text: '15 canonical textbooks books ncert rs sharma upinder singh satish chandra spectrum bipan chandra nitin singhania norman lowe ram ahuja guha bandyopadhyay' }
+      { title: 'The 29 Canonical Textbooks Study Hub', sub: 'Complete Exam Books Synthesis (incl. Poonam Dahiya & PMF IAS)', href: 'books.html', text: '29 canonical textbooks books ncert rs sharma upinder singh satish chandra spectrum bipan chandra nitin singhania norman lowe ram ahuja guha bandyopadhyay poonam dalal dahiya pmf ias vishwjeet kawar ghatna chakra' },
+      // 12. Quick Revision & Pointer Notes Hub
+      { title: 'Pointer Notes & Quick Revision Hub (128 Modules)', sub: 'Ancient, Medieval & Modern + 62 Comparison Matrices', href: 'revision.html', text: 'pointer notes quick revision 128 modules 62 comparison matrices tables rs sharma pmf ias poonam dahiya spectrum ancient medieval modern' }
     ];
     practiceTopics.forEach(pt => {
       index.push({
@@ -154,9 +156,29 @@ const Search = (() => {
         title: pt.title,
         sub: pt.sub,
         href: pt.href,
-        text: `${pt.title} ${pt.sub} upsc test prelims mains mcq question`.toLowerCase()
+        text: `${pt.title} ${pt.sub} ${pt.text || ''} upsc test prelims mains mcq question`.toLowerCase()
       });
     });
+
+    // 13. Index all 128 Quick Revision Pointer Modules
+    try {
+      const revRes = await fetch('data/revision-notes.json');
+      if (revRes.ok) {
+        const revData = await revRes.json();
+        (revData.topics || []).forEach(t => {
+          const pointerPlain = (t.pointers || []).map(p => p.replace(/<[^>]+>/g, '')).join(' ');
+          index.push({
+            kind: 'Revision Notes',
+            title: `#${t.slNo}: ${t.title}`,
+            sub: `${(t.era || 'ancient').toUpperCase()} · ${t.category}`,
+            href: `revision.html#${t.id}`,
+            text: `${t.title} ${t.category} ${t.era || ''} ${(t.examKeywords || []).join(' ')} ${pointerPlain} ${t.sourceBook || ''}`.toLowerCase()
+          });
+        });
+      }
+    } catch (e) {
+      // Non-fatal fallback
+    }
 
     return index;
   }

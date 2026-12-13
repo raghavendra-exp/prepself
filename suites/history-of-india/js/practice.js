@@ -111,6 +111,8 @@ const HistoryPractice = (() => {
       case 'rs-sharma': return ref.includes('sharma');
       case 'upinder-singh': return ref.includes('upinder');
       case 'satish-chandra': return ref.includes('satish');
+      case 'poonam-dahiya': return ref.includes('poonam') || ref.includes('dahiya');
+      case 'pmf-ias': return ref.includes('pmf') || ref.includes('vishwjeet') || ref.includes('kawar');
       case 'spectrum': return ref.includes('spectrum');
       case 'bipan-chandra': return ref.includes('bipan');
       case 'bl-grover': return ref.includes('grover');

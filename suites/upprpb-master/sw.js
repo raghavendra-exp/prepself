@@ -1,5 +1,5 @@
 // UPPRPB MASTER Offline Service Worker
-const CACHE_NAME = 'upprpb-master-cache-v1';
+const CACHE_NAME = 'upprpb-master-cache-v2';
 const OFFLINE_URLS = [
   './',
   './index.html',
