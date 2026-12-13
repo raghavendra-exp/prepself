@@ -1,6 +1,6 @@
 {
   "title": "Computer Memory Hierarchy, Storage Units & Types",
-  "version": "2026.09",
+  "version": "2026.10",
   "units": [
     {
       "unit": "Bit (Binary Digit)",
@@ -174,5 +174,52 @@
         }
       ]
     }
-  }
+  },
+  "cache_and_locality": {
+    "locality_of_reference": [
+      {
+        "type": "Temporal Locality",
+        "desc": "Recently accessed data/instruction is likely to be accessed again soon (e.g., loop variables, counters)."
+      },
+      {
+        "type": "Spatial Locality",
+        "desc": "Memory addresses physically close to a recently accessed location are likely to be needed next (e.g., array traversal)."
+      }
+    ],
+    "cache_mapping_techniques": [
+      {
+        "technique": "Direct Mapping",
+        "desc": "Each main memory block maps to exactly ONE fixed cache line (`Cache Line = Block Mod Cache_Lines`). Simple, cheap, higher conflict misses."
+      },
+      {
+        "technique": "Fully Associative Mapping",
+        "desc": "Any main memory block can be placed in ANY free cache line. Zero conflict misses, expensive parallel tag comparators."
+      },
+      {
+        "technique": "k-Way Set Associative",
+        "desc": "Balanced hybrid: cache is divided into sets of `k` lines; block maps to one set and can go into any of its `k` lines."
+      }
+    ],
+    "hit_ratio_formula": "Hit Ratio (H) = Cache Hits / (Cache Hits + Cache Misses). Effective Access Time = H * T_cache + (1 - H) * (T_cache + T_ram)."
+  },
+  "secondary_storage_comparison": [
+    {
+      "medium": "NVMe SSD (M.2 PCIe)",
+      "technology": "NAND Flash (Solid State)",
+      "speed": "3,000 – 7,500 MB/s",
+      "keyFact": "No moving parts; connects directly over PCIe lanes bypassing SATA bottleneck."
+    },
+    {
+      "medium": "Hard Disk Drive (HDD)",
+      "technology": "Magnetic Platters (RPM)",
+      "speed": "80 – 160 MB/s",
+      "keyFact": "Access time = Seek Time + Rotational Latency + Transfer Time."
+    },
+    {
+      "medium": "CD-ROM / DVD / Blu-ray",
+      "technology": "Optical Laser (Red / Blue-Violet)",
+      "speed": "700 MB / 4.7 GB / 25-50 GB",
+      "keyFact": "Blu-ray uses shorter-wavelength blue-violet laser (405 nm) for denser pits."
+    }
+  ]
 }

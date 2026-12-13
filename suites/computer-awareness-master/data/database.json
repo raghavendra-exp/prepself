@@ -1,6 +1,6 @@
 {
   "module": "Database Management Systems (DBMS) & SQL",
-  "version": "2026.1",
+  "version": "2026.2",
   "sections": [
     {
       "id": "dbms-fundamentals",
@@ -214,6 +214,40 @@
         "truncate": "DDL command. Deletes ALL rows at once by deallocating pages; keeps table schema intact. Faster than DELETE.",
         "delete": "DML command. Deletes specific rows row-by-row based on WHERE clause. Can be rolled back if inside transaction."
       }
+    },
+    {
+      "id": "sql-joins-clauses",
+      "title": "W3Schools SQL Tutorial: SELECT, Joins, GROUP BY, HAVING & Subqueries",
+      "hindiTitle": "SQL ट्यूटोरियल: Joins, GROUP BY, HAVING और Subqueries",
+      "overview": "Execution order of a SQL query is crucial for exams: `FROM / JOIN` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `DISTINCT` -> `ORDER BY` -> `LIMIT`.",
+      "joins": [
+        {
+          "joinType": "INNER JOIN",
+          "behavior": "Returns ONLY rows that have matching key values in BOTH tables."
+        },
+        {
+          "joinType": "LEFT (OUTER) JOIN",
+          "behavior": "Returns ALL rows from left table + matching rows from right (NULL when unmatched)."
+        },
+        {
+          "joinType": "RIGHT (OUTER) JOIN",
+          "behavior": "Returns ALL rows from right table + matching rows from left (NULL when unmatched)."
+        },
+        {
+          "joinType": "FULL OUTER JOIN",
+          "behavior": "Returns all rows when there is a match in either left or right table."
+        },
+        {
+          "joinType": "SELF JOIN",
+          "behavior": "Joins a table to itself (e.g., Employee-Manager hierarchy in one Employees table)."
+        }
+      ],
+      "exampleCode": "-- Find departments with average salary > 50,000 (sorted highest first)\nSELECT d.dept_name, COUNT(e.emp_id) AS staff_count, AVG(e.salary) AS avg_sal\nFROM departments d\nINNER JOIN employees e ON d.dept_id = e.dept_id\nWHERE e.status = 'ACTIVE'\nGROUP BY d.dept_name\nHAVING AVG(e.salary) > 50000\nORDER BY avg_sal DESC;",
+      "examTips": [
+        "Aggregate functions (`COUNT`, `SUM`, `AVG`, `MIN`, `MAX`) ignore NULL values (except `COUNT(*)` which counts all rows).",
+        "You cannot use `WHERE` with aggregate conditions like `WHERE AVG(sal) > 50000` — always use `HAVING` after `GROUP BY`.",
+        "In Normalization: 2NF removes Partial Dependency, 3NF removes Transitive Dependency, 4NF removes Multi-Valued Dependency."
+      ]
     }
   ]
 }

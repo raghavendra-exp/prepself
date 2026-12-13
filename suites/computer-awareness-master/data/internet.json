@@ -1,6 +1,6 @@
 {
   "module": "Internet, Web Technologies & Cloud Computing",
-  "version": "2026.1",
+  "version": "2026.2",
   "sections": [
     {
       "id": "internet-milestones",
@@ -211,6 +211,144 @@
           "type": "Community Cloud",
           "desc": "Shared infrastructure for organizations with common concerns (e.g. shared banking compliance platform)."
         }
+      ]
+    },
+    {
+      "id": "html5-guide",
+      "title": "HTML5 Web Tutorial: Elements, Semantics & Forms",
+      "hindiTitle": "HTML5 वेब ट्यूटोरियल: टैग, सिमेंटिक्स और फॉर्म",
+      "overview": "HTML (HyperText Markup Language) defines the structural skeleton of every web page (W3Schools / MDN standard). HTML5 introduces semantic landmarks (<header>, <nav>, <main>, <article>, <footer>), native audio/video, Canvas/SVG graphics, and client-side form validation.",
+      "keyTags": [
+        {
+          "tag": "<!DOCTYPE html>",
+          "role": "Declares HTML5 document mode (standards mode, prevents quirks mode)."
+        },
+        {
+          "tag": "<head> / <meta>",
+          "role": "Stores charset='UTF-8', viewport for mobile responsiveness, SEO title & CSS links."
+        },
+        {
+          "tag": "<header>, <nav>, <main>, <footer>",
+          "role": "Semantic landmarks improving accessibility (screen readers) and search engine indexing."
+        },
+        {
+          "tag": "<form action method>",
+          "role": "Collects user input via GET (query URL, idempotent) or POST (request body, sensitive/large data)."
+        },
+        {
+          "tag": "<a>, <img>, <table>, <ul>/<ol>",
+          "role": "Hyperlinks (href), images (src + alt), tabular grids (thead/tbody/tr/th/td), lists."
+        }
+      ],
+      "exampleCode": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>PrepSelf Web Lab</title>\n</head>\n<body>\n  <header><h1>Welcome to Web Tech</h1></header>\n  <main>\n    <form action=\"/submit\" method=\"POST\">\n      <label for=\"email\">Email:</label>\n      <input id=\"email\" type=\"email\" required placeholder=\"user@example.com\">\n      <button type=\"submit\">Register</button>\n    </form>\n  </main>\n</body>\n</html>",
+      "examTips": [
+        "HTML tags are case-insensitive, while XML tags are strictly case-sensitive.",
+        "Void (self-closing) HTML elements like <br>, <hr>, <img>, <input>, <meta>, <link> have no closing tag.",
+        "The `alt` attribute on <img> is essential for screen-reader accessibility and fallback when images fail to load."
+      ]
+    },
+    {
+      "id": "css3-layout",
+      "title": "CSS3 Styling: Selectors, Box Model, Flexbox & Grid",
+      "hindiTitle": "CSS3 स्टाइलिंग: सेलेक्टर्स, बॉक्स मॉडल और लेआउट",
+      "overview": "CSS (Cascading Style Sheets) controls presentation, colors, typography, and responsive layout across screen sizes. Specificity order: Inline style (1000) > ID #id (100) > Class/Pseudo-class .cls (10) > Element tag (1).",
+      "coreConcepts": [
+        {
+          "name": "CSS Box Model",
+          "desc": "Every HTML element is a box wrapped in 4 layers (inside out): Content -> Padding -> Border -> Margin. Use `box-sizing: border-box;` so padding/border stay inside declared width."
+        },
+        {
+          "name": "Flexbox (1D Layout)",
+          "desc": "`display: flex;` arranges children along main axis (`justify-content: space-between`) and cross axis (`align-items: center`). Ideal for navbars and card rows."
+        },
+        {
+          "name": "CSS Grid (2D Layout)",
+          "desc": "`display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));` creates responsive multi-column grids without media-query hacks."
+        },
+        {
+          "name": "Media Queries",
+          "desc": "`@media (max-width: 768px) { ... }` applies mobile-specific styling rules cleanly."
+        }
+      ],
+      "exampleCode": ".card-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));\n  gap: 16px;\n}\n.card {\n  box-sizing: border-box;\n  padding: 16px;      /* Inner spacing */\n  border: 1px solid #334155;\n  margin: 8px;        /* Outer spacing */\n}",
+      "examTips": [
+        "CSS Specificity hierarchy: Inline style > #ID selector > .Class selector > Element selector.",
+        "`z-index` controls vertical stacking order ONLY on positioned elements (`relative`, `absolute`, `fixed`, `sticky`)."
+      ]
+    },
+    {
+      "id": "javascript-es6",
+      "title": "JavaScript (ES6+): Variables, DOM, Promises & Fetch API",
+      "hindiTitle": "जावास्क्रिप्ट (ES6+): DOM, इवेंट्स और एसिंक प्रोग्रामिंग",
+      "overview": "JavaScript is the single-threaded, event-driven programming language of the browser (and Node.js on servers). Modern ES6+ features block-scoped `let`/`const`, arrow functions, template literals, Promises, and `async/await`.",
+      "coreConcepts": [
+        {
+          "name": "var vs let vs const",
+          "desc": "`var` is function-scoped and hoisted as `undefined`; `let` and `const` are block-scoped `{}` inside Temporal Dead Zone until initialized."
+        },
+        {
+          "name": "== vs === (Strict Equality)",
+          "desc": "`==` performs type coercion (`'5' == 5` is `true`); `===` checks both VALUE and TYPE (`'5' === 5` is `false`). Always prefer `===`."
+        },
+        {
+          "name": "DOM Manipulation",
+          "desc": "`document.querySelector('.btn').addEventListener('click', fn)` attaches interactive handlers dynamically in browser memory."
+        },
+        {
+          "name": "Event Loop & Async/Await",
+          "desc": "Promises run callbacks in the Microtask Queue (higher priority than `setTimeout` Macrotask Queue). `async/await` writes non-blocking `fetch()` calls synchronously."
+        }
+      ],
+      "exampleCode": "async function loadExamStats(apiUrl) {\n  const res = await fetch(apiUrl);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  const data = await res.json();\n  return data.topics.filter(t => t.weight > 10).map(t => t.name);\n}",
+      "examTips": [
+        "In JavaScript, `typeof null` famously evaluates to `'object'` due to a legacy JS v1 tag bug.",
+        "Closure = a function bundled together with its lexical surrounding state, remembering outer variables even after the outer function returns."
+      ]
+    },
+    {
+      "id": "xml-http-rest",
+      "title": "XML, JSON, HTTP Methods & REST API Status Codes",
+      "hindiTitle": "XML, JSON, HTTP विधियाँ और स्टेटस कोड",
+      "overview": "Modern web backends communicate with frontends using HTTP/HTTPS requests carrying JSON or XML payloads.",
+      "httpStatusCodes": [
+        {
+          "code": "200 OK / 201 Created",
+          "meaning": "Request succeeded / New resource created via POST."
+        },
+        {
+          "code": "301 / 302 Redirect",
+          "meaning": "Permanent (301) or Temporary (302) URL redirection."
+        },
+        {
+          "code": "400 Bad Request",
+          "meaning": "Malformed client syntax or invalid parameters."
+        },
+        {
+          "code": "401 / 403 Auth Error",
+          "meaning": "401 Unauthorized (login needed); 403 Forbidden (authenticated, no permission)."
+        },
+        {
+          "code": "404 Not Found",
+          "meaning": "Requested URI resource does not exist on server."
+        },
+        {
+          "code": "500 / 503 Server Error",
+          "meaning": "Internal server exception (500) or temporarily overloaded (503)."
+        }
+      ],
+      "xmlVsJson": [
+        {
+          "format": "XML (Extensible Markup Language)",
+          "details": "Tag-based (`<user><name>Asha</name></user>`), case-sensitive, single root element mandatory, validated via DTD or XSD schema."
+        },
+        {
+          "format": "JSON (JavaScript Object Notation)",
+          "details": "Lightweight key-value pairs (`{\"name\": \"Asha\"}`), keys must be double-quoted strings, natively parsed by `JSON.parse()`."
+        }
+      ],
+      "examTips": [
+        "REST HTTP Methods: GET (Read - idempotent), POST (Create), PUT (Full Replace - idempotent), PATCH (Partial Update), DELETE (Remove).",
+        "DTD stands for Document Type Definition (defines legal elements and attributes in an XML document)."
       ]
     }
   ]
