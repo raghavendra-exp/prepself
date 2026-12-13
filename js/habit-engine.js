@@ -33,10 +33,10 @@
   const EXAM_PRESETS = {
     'sbi-po': {
       id: 'sbi-po',
-      name: 'SBI PO 2026',
+      name: 'SBI PO 2027',
       fullName: 'State Bank of India Probationary Officer',
       badge: 'Banking & Finance',
-      examDate: '2026-11-22',
+      examDate: '2027-07-18',
       defaultModule: 'modules/bank-quant.html',
       topics: [
         'Simplification & Speed Math', 'Quadratic Equations', 'Number Series', 'Data Interpretation (DI)',
@@ -47,10 +47,10 @@
     },
     'ibps-po': {
       id: 'ibps-po',
-      name: 'IBPS PO & Clerk 2026',
+      name: 'IBPS PO, Clerk & RRB 2027',
       fullName: 'Institute of Banking Personnel Selection',
       badge: 'Banking & Finance',
-      examDate: '2026-10-18',
+      examDate: '2027-01-30',
       defaultModule: 'modules/bank-reasoning.html',
       topics: [
         'Speed Math & Approximations', 'Quadratic Sign Rules', 'Missing & Wrong Series', 'Table & Radar DI',
@@ -60,10 +60,10 @@
     },
     'ssc-cgl': {
       id: 'ssc-cgl',
-      name: 'SSC CGL & CHSL 2026',
+      name: 'SSC CGL & CHSL 2026–2027',
       fullName: 'Staff Selection Commission Combined Graduate Level',
       badge: 'SSC & Central Govt',
-      examDate: '2026-09-12',
+      examDate: '2027-01-18',
       defaultModule: 'modules/ssc.html',
       topics: [
         'Arithmetic: Percentages & Ratio', 'Advance Math: Geometry Theorems', 'Advance Math: Trigonometry',
@@ -88,11 +88,11 @@
     },
     'rrb-ntpc': {
       id: 'rrb-ntpc',
-      name: 'Railway RRB NTPC 2026',
+      name: 'Railway RRB NTPC 2026–2027',
       fullName: 'Railway Recruitment Board Non-Technical Popular Categories',
       badge: 'Railways RRB',
-      examDate: '2026-12-14',
-      defaultModule: 'modules/railways.html',
+      examDate: '2026-12-23',
+      defaultModule: 'modules/rrb.html',
       topics: [
         'Mathematics: Number System & LCM', 'Mathematics: Time, Speed & Distance', 'General Intelligence: Coding',
         'General Intelligence: Venn Diagrams', 'General Science: Physics Laws', 'General Science: Chemistry Basics',
@@ -113,10 +113,10 @@
     },
     'defence': {
       id: 'defence',
-      name: 'Defence NDA & CDS 2026',
-      fullName: 'National Defence Academy & Combined Defence Services',
+      name: 'Defence NDA, CDS & AFCAT 2027',
+      fullName: 'National Defence Academy, CDS & Indian Air Force AFCAT',
       badge: 'Armed Forces',
-      examDate: '2026-09-06',
+      examDate: '2027-01-31',
       defaultModule: 'modules/defence.html',
       topics: [
         'Mathematics: Trigonometry & Calculus', 'English: Grammar & Comprehension', 'General Knowledge: Modern History',
@@ -128,7 +128,7 @@
       name: 'JEE Main 2027',
       fullName: 'Joint Entrance Examination (Engineering)',
       badge: 'Engineering Entrance',
-      examDate: '2027-01-24',
+      examDate: '2027-01-20',
       defaultModule: 'modules/engineering.html',
       topics: [
         'Physics: Mechanics & Newton Laws', 'Physics: Electrodynamics & Optics', 'Chemistry: Physical Chemistry & Mole Concept',
@@ -149,10 +149,10 @@
     },
     'law': {
       id: 'law',
-      name: 'CLAT 2027 (Law)',
-      fullName: 'Common Law Admission Test',
+      name: 'CLAT & AILET 2027 (Law)',
+      fullName: 'Common Law Admission Test & All India Law Entrance',
       badge: 'Law Entrance',
-      examDate: '2026-12-06',
+      examDate: '2026-12-13',
       defaultModule: 'modules/law.html',
       topics: [
         'Legal Reasoning: Constitutional Principles', 'Legal Reasoning: Torts & Contracts', 'Logical Reasoning: Arguments & Premises',
@@ -161,10 +161,10 @@
     },
     'mba': {
       id: 'mba',
-      name: 'CAT 2026 (MBA)',
-      fullName: 'Common Admission Test (IIMs)',
+      name: 'CAT & XAT 2027 (MBA)',
+      fullName: 'Common Admission Test (IIMs) & XAT (XLRI)',
       badge: 'Management Entrance',
-      examDate: '2026-11-29',
+      examDate: '2027-01-03',
       defaultModule: 'modules/mba.html',
       topics: [
         'VARC: Reading Comprehension Inferences', 'VARC: Parajumbles & Para-summary', 'DILR: Arrangement & Logic Games',
@@ -173,10 +173,10 @@
     },
     'teaching': {
       id: 'teaching',
-      name: 'CTET 2026 (Teaching)',
-      fullName: 'Central Teacher Eligibility Test',
+      name: 'CTET & UP Teacher 2027',
+      fullName: 'Central & State Teacher Eligibility Tests',
       badge: 'Teaching & Education',
-      examDate: '2026-12-20',
+      examDate: '2027-02-07',
       defaultModule: 'modules/science-teaching.html',
       topics: [
         'Child Development & Pedagogy (CDP)', 'Concept of Inclusive Education', 'Learning & Motivational Psychology',
@@ -185,10 +185,10 @@
     },
     'state-psc': {
       id: 'state-psc',
-      name: 'State PSC 2026',
+      name: 'UPPSC RO/ARO & State PSC 2027',
       fullName: 'State Public Service Commission Recruitment',
       badge: 'State Civil Services',
-      examDate: '2026-10-27',
+      examDate: '2027-03-14',
       defaultModule: 'modules/uppsc-ro-aro.html',
       topics: [
         'State History & Cultural Heritage', 'State Physical & Economic Geography', 'Indian Polity & Constitutional Bodies',

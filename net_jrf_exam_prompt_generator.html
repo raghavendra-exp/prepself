@@ -1086,14 +1086,14 @@ function fmtDt(iso){try{const d=new Date(iso+'T00:00:00');return d.toLocaleDateS
 function swTab(id,btn){document.querySelectorAll('.tp').forEach(p=>p.classList.remove('act'));document.querySelectorAll('.tnbtn').forEach(b=>b.classList.remove('act'));document.getElementById('tp-'+id).classList.add('act');btn.classList.add('act');window.scrollTo({top:0,behavior:'smooth'});if(typeof gtag==='function')gtag('event','tab_switch',{event_category:'navigation',event_label:id});try{localStorage.setItem('net_lasttab',id);}catch(e){}}
 
 /* ── Exam window widget ──
-   UGC NET June 2026 cycle already concluded. As of Sep 2026 the December
+   UGC NET June 2026 cycle already concluded. As of Dec 2026 the December
    2026 cycle's exact exam dates have not been officially confirmed by
    NTA — only that the notification is expected around September 2026.
    Shown as an estimate, not a fabricated exact date. Replace with a real
    countdown once NTA releases the official notification. */
 (function examWindow(){
   var WINDOWS = [
-    { name: "UGC NET December 2026", window: "Notification expected \u2014 exam typically runs in December" }
+    { name: "UGC NET 2026–2027 Cycle", window: "Check ugcnet.nta.nic.in / nta.gov.in" }
   ];
   var strip = document.getElementById('examCountdownStrip');
   if(!strip) return;

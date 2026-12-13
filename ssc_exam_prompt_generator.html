@@ -523,7 +523,7 @@ select:focus,input[type=date]:focus{outline:none;border-color:var(--green);box-s
     <div class="cs"><div class="sec-lbl">Step 3 — Settings</div>
       <div class="sg3">
         <div class="fld"><label>Paper</label>
-          <select id="t4-pa"><option value="both">Paper 1 + Paper 2</option><option value="p1">Paper 1 (Objective MCQ)</option><option value="p2">Paper 2 (Descriptive)</option></select></div>
+          <select id="t4-pp"><option value="both">Paper 1 + Paper 2</option><option value="p1">Paper 1 (Objective MCQ)</option><option value="p2">Paper 2 (Descriptive)</option></select></div>
         <div class="fld"><label>Depth</label>
           <select id="t4-dp"><option value="full">Complete (theory + numericals)</option><option value="theory">Theory only</option><option value="num">Numericals only</option></select></div>
         <div class="fld"><label>Year</label>
@@ -993,15 +993,15 @@ function fmtDt(iso){try{const d=new Date(iso+"T00:00:00");return d.toLocaleDateS
 function swTab(id,btn){document.querySelectorAll(".tp").forEach(p=>p.classList.remove("act"));document.querySelectorAll(".tnb").forEach(b=>b.classList.remove("act"));document.getElementById("tp-"+id).classList.add("act");btn.classList.add("act");window.scrollTo({top:0,behavior:"smooth"});try{localStorage.setItem('ssc_lasttab',id);}catch(e){}}
 
 /* ── Exam window widget ──
-   As of Sep 2026, SSC has NOT yet confirmed exact CGL/CHSL exam dates —
+   As of Dec 2026, SSC has NOT yet confirmed exact CGL/CHSL exam dates —
    only tentative months. Rather than invent a specific date (which could
    mislead an aspirant), this shows the official tentative window instead
    of a day-countdown. Replace with a real countdown once SSC confirms
    an exact date on ssc.gov.in. */
 (function examWindow(){
   var WINDOWS = [
-    { name: "SSC CGL Tier 1", window: "Expected Sep\u2013Oct 2026" },
-    { name: "SSC CHSL Tier 1", window: "Expected Jul\u2013Sep 2026" }
+    { name: "SSC CGL 2026 Tier 1 Result", window: "Expected Late Dec 2026 / Jan 2027" },
+    { name: "SSC 2027 Calendar", window: "Check ssc.gov.in notice board" }
   ];
   var strip = document.getElementById('examCountdownStrip');
   if(!strip) return;
@@ -1371,7 +1371,7 @@ function t4Gen(){
   const yrSel=document.getElementById("t4-yr").value;
   const y=(yrSel==="curr"?(window.CY||new Date().getFullYear()):parseInt(yrSel));
   const pyq=(y-6)+"-"+y, lat=(y-1)+"-"+y;
-  const PA={both:"Paper 1 (Objective) + Paper 2 (Conventional)",p1:"Paper 1 (Objective MCQ, 200 Qs)",p2:"Paper 2 (Conventional/Descriptive)"}[document.getElementById("t4-pa").value]||"Paper 1 + Paper 2";
+  const PA={both:"Paper 1 (Objective) + Paper 2 (Conventional)",p1:"Paper 1 (Objective MCQ, 200 Qs)",p2:"Paper 2 (Conventional/Descriptive)"}[document.getElementById("t4-pp").value]||"Paper 1 + Paper 2";
   const DP={full:"complete theory AND numerical problems",theory:"theory and concepts only",num:"numerical problems and calculations only"}[document.getElementById("t4-dp").value]||"full";
   const BRANCH={civil:"Civil Engineering",electrical:"Electrical Engineering",mechanical:"Mechanical Engineering"}[t4Sj]||t4Sj;
   const TOP=t4Lb;let n=1,p="";

@@ -730,27 +730,10 @@ function swTab(id,btn){document.querySelectorAll(".tp").forEach(p=>p.classList.r
    CLAT 2027 date officially confirmed by the Consortium of NLUs via press
    release (22 July 2026) as of Sep 2026. Update EXAM_DATES if the
    Consortium issues any revision. */
-(function examCountdown(){
-  var EXAM_DATES = [
-    { name: "CLAT 2027", date: "2026-12-06", link: "https://consortiumofnlus.ac.in" }
-  ];
+(function examWindow(){
   var strip = document.getElementById('examCountdownStrip');
   if(!strip) return;
-  var now = new Date();
-  var html = "";
-  EXAM_DATES.forEach(function(e){
-    var target = new Date(e.date + "T00:00:00");
-    var diffDays = Math.ceil((target - now) / 86400000);
-    if(diffDays < 0) return;
-    var label = diffDays === 0 ? "Today!" : diffDays + " day" + (diffDays === 1 ? "" : "s");
-    html += '<a href="' + e.link + '" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.12);border-radius:8px;padding:5px 10px;display:inline-flex;gap:6px;align-items:center">' +
-              '<strong>' + label + '</strong> to ' + e.name +
-            '</a>';
-  });
-  if(!html){
-    html = '<span style="opacity:.8">Check consortiumofnlus.ac.in for the latest exam calendar &rarr;</span>';
-  }
-  strip.innerHTML = html;
+  strip.innerHTML = '<a href="https://consortiumofnlus.ac.in" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.12);border-radius:8px;padding:4px 10px;display:inline-flex;gap:6px;align-items:center"><strong>CLAT 2027 (Dec 6) &amp; AILET 2027 (Dec 13):</strong> Check results &amp; NLU counselling schedules &rarr;</a>';
 })();
 
 /* ── Continue where you left off ── */

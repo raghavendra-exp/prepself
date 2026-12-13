@@ -13,12 +13,31 @@
 <meta property="og:type" content="article">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root {
+:root, [data-theme="light"] {
+  --bg: #F0F4FF;
+  --bg2: #FFFFFF;
+  --bg3: #F1F5F9;
+  --card: #FFFFFF;
+  --border: #E2E8F0;
+  --gold: #B45309;
+  --gold2: #D97706;
+  --teal: #0F766E;
+  --blue: #1D4ED8;
+  --green: #047857;
+  --red: #B91C1C;
+  --purple: #6D28D9;
+  --pink: #BE185D;
+  --orange: #C2410C;
+  --white: #0F172A;
+  --dim: #475569;
+  --dim2: #64748B;
+}
+[data-theme="dark"] {
   --bg: #0e1117;
   --bg2: #151b27;
   --bg3: #1c2438;
   --card: #1a2236;
-  --border: rgba(255,255,255,.07);
+  --border: rgba(255,255,255,.09);
   --gold: #f0b429;
   --gold2: #ffd84d;
   --teal: #00c9b1;
@@ -29,9 +48,14 @@
   --pink: #f472b6;
   --orange: #fb923c;
   --white: #f1f5fe;
-  --dim: rgba(241,245,254,.45);
-  --dim2: rgba(241,245,254,.25);
+  --dim: rgba(241,245,254,.68);
+  --dim2: rgba(241,245,254,.45);
 }
+[data-theme="dark"] .card-title, [data-theme="dark"] .section-title { color: #F8FAFC !important; }
+[data-theme="light"] .card { box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06); }
+[data-theme="light"] .header h1 { background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 60%, #0F766E 100%); -webkit-background-clip: text; background-clip: text; }
+[data-theme="light"] .notice { background: rgba(217, 119, 6, 0.08); color: #334155; }
+[data-theme="light"] .card-icon { background: #F1F5F9; }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
@@ -326,9 +350,47 @@ body::after{
 <div class="progress-bar" id="progressBar"></div>
 <div class="toast" id="toast">Link copied!</div>
 
-<div class="wrap">
+  <!-- ════ UNIFIED PREPSELF HEADER ════ -->
+  <header class="hdr">
+    <div class="hdr-inner">
+      <div class="hdr-left">
+        <a class="logo-wrap" href="./" title="PrepSelf — All India Exam Prep Engine">
+          <div class="logo-badge">⚡</div>
+          <div class="logo-txt">
+            <div class="logo-title-full"><span class="logo-brand">PrepSelf</span><span class="logo-domain">.in</span></div>
+            <p class="logo-tagline">Self-Study Platform &middot; Free Library</p>
+          </div>
+        </a>
+      </div>
 
-<div style="padding:12px 4px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><a href="./" style="color:inherit;text-decoration:none;opacity:.7;font-size:14px">&#8592; All Exam Tools</a> &nbsp;|&nbsp; <a href="study-modules.html" style="color:#2563EB;text-decoration:none;font-weight:700;font-size:14px">&#x1F4DA; Ready-Made Study Modules</a> &nbsp;|&nbsp; <a href="bank_exam_prompt_generator.html" style="color:inherit;text-decoration:none;opacity:.7;font-size:14px">Banking Prompt Generator</a> &nbsp;|&nbsp; <a href="https://raghavfolio-8op53xas.manus.space/" target="_blank" rel="noopener" style="color:#A78BFA;text-decoration:none;font-weight:700;font-size:14px">&#x1F468;&#x200D;&#x1F4BB; Creator Profile</a></div>
+      <nav class="hdr-breadcrumbs" aria-label="Breadcrumb Trail">
+        <ol class="hdr-bc-list">
+          <li><a href="./" class="hdr-bc-link">🏠 Home</a></li>
+          <li class="hdr-bc-sep">/</li>
+          <li><a href="study-modules.html" class="hdr-bc-link">Modules</a></li>
+          <li class="hdr-bc-sep">/</li>
+          <li class="hdr-bc-active" aria-current="page">Free Book Library</li>
+        </ol>
+      </nav>
+
+      <div class="hdr-tools">
+        <button class="be-btn-tool" onclick="window.openSpotlight && window.openSpotlight()" title="Search all tools (Ctrl+K)" aria-label="Search tools">
+          <span class="be-tool-icon">&#x1F50D;</span>
+          <span class="be-tool-text">Search</span>
+        </button>
+        <button class="be-btn-tool be-btn-with-label" id="themeToggleBtn" onclick="window.toggleTheme ? window.toggleTheme() : (window.BE_NAV && window.BE_NAV.toggleTheme())" title="Toggle Theme" aria-label="Toggle Dark or Light Theme">
+          <span class="be-tool-icon" id="themeIcon">&#x1F319;</span>
+          <span class="be-tool-text" id="themeText">Theme</span>
+        </button>
+        <a href="notes-vault.html" class="be-btn-tool be-hide-xs" style="background:rgba(37,99,235,0.12);color:var(--pr);border-color:rgba(37,99,235,0.3);text-decoration:none" title="Exam Notes & Topper Vault">
+          <span class="be-tool-icon">🗂️</span>
+          <span class="be-tool-text">Notes Vault</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+<div class="wrap">
 
 <!-- ═══════════ HEADER ═══════════ -->
 <div class="header reveal">
@@ -343,7 +405,7 @@ body::after{
       <div class="hstat"><span class="hn">100%</span><br><span class="hl">FREE</span></div>
       <div class="hstat"><span class="hn">8</span><br><span class="hl">CATEGORIES</span></div>
     </div>
-    <div class="last-updated">⟳ Updated: March 2026</div>
+    <div class="last-updated">⟳ Updated: December 2026</div>
   </div>
 </div>
 
@@ -1592,7 +1654,7 @@ body::after{
 <div class="footer">
   <p>
     📚 This Free Digital Library is curated with care for every IBPS & SBI Clerk aspirant.<br>
-    All links verified as of <strong style="color:var(--gold)">March 2026</strong> · Resources are 100% free or free-signup.<br>
+    All links verified as of <strong style="color:var(--gold)">December 2026</strong> · Resources are 100% free or free-signup.<br>
     <span style="color:var(--dim2)">Always download from official platforms only · Never share personal banking info with any exam prep site.</span>
   </p>
   <p style="margin-top:14px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:13px">

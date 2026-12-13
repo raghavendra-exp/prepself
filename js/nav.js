@@ -2,6 +2,16 @@
    Animated Calculator & Theme System for PrepSelf Prompt Generator */
 
 (function(){
+  const _navScript = document.currentScript || Array.from(document.scripts).find(s => s.getAttribute('src') && s.getAttribute('src').includes('nav.js'));
+  const _rawNavSrc = _navScript ? _navScript.getAttribute('src') : '';
+  const BASE_PREFIX = _rawNavSrc.startsWith('../') ? '../' : (/\/(hi|modules|hubs|practice)\//.test(location.pathname) ? '../' : '');
+
+  function resolveHref(h){
+    if (!h || h.startsWith('http') || h.startsWith('#') || h.startsWith('mailto:')) return h;
+    if (h === './') return BASE_PREFIX || './';
+    return BASE_PREFIX + h;
+  }
+
   window.BE_STATS = {
     promptEngines: 18,
     studyModules: 27,
@@ -51,6 +61,20 @@
     "href": "hi/uppsc-ro-aro.html",
     "cat": "hindi",
     "tags": "uppsc ro aro samiksha adhikari sachivalaya samanya hindi patra lekhan nibandh"
+  },
+  {
+    "title": "Exam Notes, Topper Vault & NCERT Archive",
+    "sub": "18 subject syntheses, AIR topper copies, NCERT 6-12 links & Hindi Vyakaran",
+    "href": "notes-vault.html",
+    "cat": "guide",
+    "tags": "notes vault toppers neha bhosle mathocrat ncert mrunal culture polity ethics essay hindi mind map"
+  },
+  {
+    "title": "UPSC & State PSC Mains Syllabus Mind Map",
+    "sub": "Interactive visual tree for Language, English & GS Papers I–IV",
+    "href": "mains-mind-map.html",
+    "cat": "upsc",
+    "tags": "mind map mains syllabus gs1 gs2 gs3 gs4 upsc state psc visual tree"
   },
   {
     "title": "User Guide & Platform Features Directory",
@@ -536,7 +560,7 @@
         }
 
         results.innerHTML = hits.map((h, i) => `
-          <a class="spotlight-item ${i===0?'selected':''}" href="${h.href}" ${h.href.startsWith('http')?'target="_blank" rel="noopener"':''} onclick="window.closeSpotlight()">
+          <a class="spotlight-item ${i===0?'selected':''}" href="${resolveHref(h.href)}" ${h.href.startsWith('http')?'target="_blank" rel="noopener"':''} onclick="window.closeSpotlight()">
             <span class="sp-badge sp-${h.cat}">${h.cat.toUpperCase()}</span>
             <div class="sp-text">
               <span class="sp-title">${h.title}</span>
@@ -844,6 +868,12 @@
               <a href="IBPS_SBI_Free_Library.html" class="drawer-link" onclick="window.closeMobileDrawer()">
                 <span class="drawer-icon">📖</span> <span>Free Digital Library &amp; PDF Books</span>
               </a>
+              <a href="notes-vault.html" class="drawer-link" onclick="window.closeMobileDrawer()">
+                <span class="drawer-icon">🗂️</span> <span>Exam Notes, Topper Vault &amp; NCERT</span>
+              </a>
+              <a href="mains-mind-map.html" class="drawer-link" onclick="window.closeMobileDrawer()">
+                <span class="drawer-icon">🧠</span> <span>UPSC Mains Syllabus Mind Map</span>
+              </a>
               <a href="trend-analysis-generator.html" class="drawer-link" onclick="window.closeMobileDrawer()">
                 <span class="drawer-icon">📈</span> <span>Exam Trend &amp; Pattern Analysis</span>
               </a>
@@ -925,6 +955,10 @@
           </div>
         </aside>`;
       document.body.appendChild(drawer);
+      drawer.querySelectorAll('a[href]').forEach(a => {
+        const raw = a.getAttribute('href');
+        a.setAttribute('href', resolveHref(raw));
+      });
     }
 
     // 2. Mobile Bottom Ribbon
@@ -958,6 +992,10 @@
           <span>Search</span>
         </button>`;
       document.body.appendChild(bnav);
+      bnav.querySelectorAll('a[href]').forEach(a => {
+        const raw = a.getAttribute('href');
+        a.setAttribute('href', resolveHref(raw));
+      });
     }
   }
 
@@ -1068,7 +1106,7 @@
   // Register PWA Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch((err) => {
+      navigator.serviceWorker.register(resolveHref('sw.js')).catch((err) => {
         console.warn('[PWA] Service Worker non-critical error:', err);
       });
     });

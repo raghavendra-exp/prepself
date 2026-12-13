@@ -1095,14 +1095,13 @@ function fmtDt(iso){try{const d=new Date(iso+'T00:00:00');return d.toLocaleDateS
 function swTab(id,btn){document.querySelectorAll('.tp').forEach(p=>p.classList.remove('act'));document.querySelectorAll('.tnbtn').forEach(b=>b.classList.remove('act'));document.getElementById('tp-'+id).classList.add('act');btn.classList.add('act');window.scrollTo({top:0,behavior:'smooth'});if(typeof gtag==='function')gtag('event','tab_switch',{event_category:'navigation',event_label:id});try{localStorage.setItem('bexam_lasttab',id);}catch(e){}}
 
 /* ── Exam countdown widget ──
-   Dates verified against IBPS's official 2026-27 calendar as of Sep 2026.
+   Dates verified against IBPS's official 2026-27 calendar as of Dec 2026.
    IBPS/SBI dates shift slightly year to year — update EXAM_DATES below
    whenever a new official notification comes out; don't leave stale
    dates live past the exam. */
 (function examCountdown(){
   var EXAM_DATES = [
-    { name: "IBPS Clerk Prelims", date: "2026-10-10", link: "https://ibps.in" },
-    { name: "IBPS Clerk Mains",   date: "2026-12-27", link: "https://ibps.in" }
+    { name: "IBPS RRB OA Mains", date: "2027-01-30", link: "https://ibps.in" }
   ];
   var strip = document.getElementById('examCountdownStrip');
   if(!strip) return;

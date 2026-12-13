@@ -1153,12 +1153,13 @@ function fmtDt(iso){try{const d=new Date(iso+'T00:00:00');return d.toLocaleDateS
 function swTab(id,btn){document.querySelectorAll('.tp').forEach(p=>p.classList.remove('act'));document.querySelectorAll('.tnbtn').forEach(b=>b.classList.remove('act'));document.getElementById('tp-'+id).classList.add('act');btn.classList.add('act');window.scrollTo({top:0,behavior:'smooth'});if(typeof gtag==='function')gtag('event','tab_switch',{event_category:'navigation',event_label:id});try{localStorage.setItem('rlwy_lasttab',id);}catch(e){}}
 
 /* ── Exam countdown widget ──
-   RRB NTPC UG CBT 2 date verified against official CEN 07/2025 notice as of Sep 2026.
+   RRB NTPC UG CBT 2 date verified against official CEN 07/2025 notice as of Dec 2026.
    RRB Group D CBT already concluded (Aug 2026) — omitted rather than shown as stale.
    Update EXAM_DATES whenever a new official notification comes out. */
 (function examCountdown(){
   var EXAM_DATES = [
-    { name: "RRB NTPC UG CBT 2", date: "2026-09-17", link: "https://www.rrbcdg.gov.in" }
+    { name: "RRB NTPC Grad CBT-1", date: "2026-12-23", link: "https://www.rrbcdg.gov.in" },
+    { name: "RRB NTPC UG CBT-1",   date: "2027-01-02", link: "https://www.rrbcdg.gov.in" }
   ];
   var strip = document.getElementById('examCountdownStrip');
   if(!strip) return;

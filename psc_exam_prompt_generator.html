@@ -705,25 +705,10 @@ function swTab(id,btn){document.querySelectorAll(".tp").forEach(p=>p.classList.r
    (MPSC, BPSC, RPSC, TNPSC, KPSC) run on their own separate calendars,
    so only the confirmed UPPSC date is shown rather than guessing others.
    Update EXAM_DATES whenever a new official notification comes out. */
-(function examCountdown(){
-  var EXAM_DATES = [
-    { name: "UPPSC PCS 2026 Prelims", date: "2026-12-06", link: "https://uppsc.up.nic.in" }
-  ];
+(function examWindow(){
   var strip = document.getElementById('examCountdownStrip');
   if(!strip) return;
-  var now = new Date();
-  var html = "";
-  EXAM_DATES.forEach(function(e){
-    var target = new Date(e.date + "T00:00:00");
-    var diffDays = Math.ceil((target - now) / 86400000);
-    if(diffDays < 0) return;
-    var label = diffDays === 0 ? "Today!" : diffDays + " day" + (diffDays === 1 ? "" : "s");
-    html += '<a href="' + e.link + '" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.12);border-radius:8px;padding:5px 10px;display:inline-flex;gap:6px;align-items:center">' +
-              '<strong>' + label + '</strong> to ' + e.name +
-            '</a>';
-  });
-  html += ' <span style="opacity:.75;font-size:11px">(other state PSCs vary — check your state\u2019s commission site)</span>';
-  strip.innerHTML = html;
+  strip.innerHTML = '<a href="https://uppsc.up.nic.in" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.12);border-radius:8px;padding:4px 10px;display:inline-flex;gap:6px;align-items:center"><strong>UPPSC RO/ARO 2026 (501 Posts):</strong> Forms closed Dec 3; Prelims schedule on uppsc.up.nic.in &rarr;</a> <span style="opacity:.75;font-size:11px">(other state PSCs vary — check your state\u2019s commission site)</span>';
 })();
 
 /* ── Continue where you left off ── */

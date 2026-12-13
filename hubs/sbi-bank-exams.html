@@ -62,36 +62,39 @@
   <link rel="stylesheet" href="../css/modern.css">
   <style>
     :root {
-      --bg: #070B19;
-      --card-bg: #0E1630;
-      --card-border: rgba(255,255,255,0.08);
-      --txt-dim: #94A3B8;
-      --accent-blue: #38BDF8;
-      --accent-green: #34D399;
-      --accent-orange: #FB923C;
+      --bg: var(--body-bg);
+      --card-bg: var(--sf);
+      --card-border: var(--bdr);
+      --txt-dim: var(--txt2);
+      --accent-blue: var(--pr);
+      --accent-green: var(--gr);
+      --accent-orange: var(--ac);
+      --accent-purple: #7C3AED;
+    }
+    [data-theme="dark"] {
       --accent-purple: #A78BFA;
     }
     body {
-      background: var(--bg);
-      color: #F8FAFC;
+      background: var(--body-bg);
+      color: var(--txt);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.7;
     }
     .hub-wrap {
       max-width: 960px;
       margin: 0 auto;
-      padding: 30px 20px 80px;
+      padding: 24px 20px 80px;
     }
     .breadcrumb-nav {
       font-size: 13px;
-      color: var(--txt-dim);
-      margin-bottom: 20px;
+      color: var(--txt3);
+      margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
-    .breadcrumb-nav a { color: var(--accent-blue); text-decoration: none; }
+    .breadcrumb-nav a { color: var(--pr); text-decoration: none; font-weight: 600; }
     .badge-pill {
       display: inline-flex;
       align-items: center;
@@ -100,44 +103,48 @@
       border-radius: 20px;
       font-size: 12px;
       font-weight: 700;
-      background: rgba(167,139,250,0.12);
+      background: rgba(124, 58, 237, 0.12);
       color: var(--accent-purple);
-      border: 1px solid rgba(167,139,250,0.25);
+      border: 1px solid rgba(124, 58, 237, 0.3);
       margin-bottom: 14px;
     }
     h1 {
-      font-size: 32px;
+      font-size: clamp(26px, 4vw, 34px);
       font-weight: 900;
       line-height: 1.25;
       margin-bottom: 14px;
-      color: #FFFFFF;
+      color: var(--txt);
     }
     .meta-bar {
       font-size: 13px;
-      color: var(--txt-dim);
+      color: var(--txt2);
       display: flex;
       gap: 16px;
       flex-wrap: wrap;
       margin-bottom: 30px;
       padding-bottom: 16px;
-      border-bottom: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--bdr);
     }
     .hub-section {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
+      background: var(--sf);
+      border: 1.5px solid var(--bdr);
       border-radius: 14px;
       padding: 26px 28px;
       margin-bottom: 28px;
+      box-shadow: var(--sh);
     }
     .hub-section h2 {
       font-size: 20px;
       font-weight: 800;
-      color: #FFFFFF;
+      color: var(--txt);
       margin-bottom: 14px;
     }
+    .hub-section p, .hub-section li {
+      color: var(--txt2);
+    }
     .pattern-card {
-      background: rgba(15,23,42,0.7);
-      border: 1px solid var(--card-border);
+      background: var(--sf2);
+      border: 1px solid var(--bdr);
       border-radius: 10px;
       padding: 16px 20px;
       margin-bottom: 14px;
@@ -145,11 +152,11 @@
     .pattern-card h3 {
       font-size: 15px;
       font-weight: 800;
-      color: var(--accent-blue);
+      color: var(--pr);
       margin-bottom: 6px;
     }
     .timeline-step {
-      border-left: 2px solid var(--accent-blue);
+      border-left: 2px solid var(--pr);
       padding-left: 18px;
       margin-bottom: 20px;
       position: relative;
@@ -162,12 +169,12 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--accent-blue);
+      background: var(--pr);
     }
     .timeline-title {
       font-size: 15px;
       font-weight: 800;
-      color: #F8FAFC;
+      color: var(--txt);
       margin-bottom: 4px;
     }
     .spoke-grid {
@@ -177,8 +184,8 @@
       margin-top: 20px;
     }
     .spoke-card {
-      background: rgba(15,23,42,0.85);
-      border: 1.5px solid var(--card-border);
+      background: var(--sf2);
+      border: 1.5px solid var(--bdr);
       border-radius: 12px;
       padding: 18px 20px;
       text-decoration: none;
@@ -189,52 +196,79 @@
     }
     .spoke-card:hover {
       transform: translateY(-2px);
-      border-color: var(--accent-blue);
+      border-color: var(--pr);
     }
     .spoke-badge {
       font-size: 11px;
       font-weight: 800;
-      color: var(--accent-green);
+      color: var(--gr);
       text-transform: uppercase;
       margin-bottom: 6px;
     }
     .spoke-title {
       font-size: 15px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--txt);
       line-height: 1.4;
       margin-bottom: 12px;
     }
     .spoke-link {
       font-size: 13px;
       font-weight: 700;
-      color: var(--accent-blue);
+      color: var(--pr);
     }
     footer {
       margin-top: 60px;
       padding-top: 24px;
-      border-top: 1px solid var(--card-border);
+      border-top: 1px solid var(--bdr);
       text-align: center;
       font-size: 13px;
-      color: var(--txt-dim);
+      color: var(--txt3);
     }
-    footer a { color: var(--accent-blue); text-decoration: none; }
+    footer a { color: var(--pr); text-decoration: none; }
   </style>
 </head>
 <body>
 
-<header class="hdr" style="background:#070B19;border-bottom:1px solid rgba(255,255,255,0.08);padding:14px 20px">
-  <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between">
-    <a href="../" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff">
-      <span style="font-size:22px">&#x1F4DA;</span>
-      <strong style="font-size:16px">PrepSelf</strong>
-    </a>
-    <div style="display:flex;gap:12px;align-items:center">
-      <a href="../study-modules.html" style="font-size:13px;color:#38BDF8;text-decoration:none;font-weight:700">&#x26A1; 27 Master Suites</a>
-      <a href="../hi/" style="font-size:12px;color:#FB923C;background:rgba(251,146,60,0.1);padding:4px 10px;border-radius:6px;text-decoration:none;font-weight:700">&#x1F1EE;&#x1F1F3; हिंदी</a>
+  <!-- ════ UNIFIED PREPSELF HEADER ════ -->
+  <header class="hdr">
+    <div class="hdr-inner">
+      <div class="hdr-left">
+        <a class="logo-wrap" href="../" title="PrepSelf — All India Exam Prep Engine">
+          <div class="logo-badge">⚡</div>
+          <div class="logo-txt">
+            <div class="logo-title-full"><span class="logo-brand">PrepSelf</span><span class="logo-domain">.in</span></div>
+            <p class="logo-tagline">Self-Study Platform &middot; 27 Master Suites</p>
+          </div>
+        </a>
+      </div>
+
+      <nav class="hdr-breadcrumbs" aria-label="Breadcrumb Trail">
+        <ol class="hdr-bc-list">
+          <li><a href="../" class="hdr-bc-link">🏠 Home</a></li>
+          <li class="hdr-bc-sep">/</li>
+          <li><a href="../sitemap.html" class="hdr-bc-link">Exam Hubs</a></li>
+          <li class="hdr-bc-sep">/</li>
+          <li class="hdr-bc-active" aria-current="page">SBI Bank Exams Hub: PO & Clerk Complete Guide</li>
+        </ol>
+      </nav>
+
+      <div class="hdr-tools">
+        <button class="be-btn-tool" onclick="window.openSpotlight && window.openSpotlight()" title="Search all tools (Ctrl+K)" aria-label="Search tools">
+          <span class="be-tool-icon">&#x1F50D;</span>
+          <span class="be-tool-text">Search</span>
+        </button>
+        <button class="be-btn-tool be-btn-with-label" id="themeToggleBtn" onclick="window.toggleTheme ? window.toggleTheme() : (window.BE_NAV && window.BE_NAV.toggleTheme())" title="Toggle Theme" aria-label="Toggle Dark or Light Theme">
+          <span class="be-tool-icon" id="themeIcon">&#x1F319;</span>
+          <span class="be-tool-text" id="themeText">Theme</span>
+        </button>
+        <a href="../hi/" class="be-btn-tool be-hide-xs" style="background:rgba(244,114,182,0.12);color:#F472B6;border-color:rgba(244,114,182,0.3);text-decoration:none" title="हिंदी हब">
+          <span class="be-tool-icon">🌐</span>
+          <span class="be-tool-text">हिंदी</span>
+        </a>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
 
 <main class="hub-wrap">
   <nav class="breadcrumb-nav">
@@ -247,7 +281,7 @@
   <h1>SBI Bank Exams Hub: PO & Clerk Complete Guide (2026)</h1>
 
   <div class="meta-bar">
-    <span>&#x1F4C5; Updated: October 2026 for 2026&ndash;2027 Pattern</span>
+    <span>&#x1F4C5; Updated: December 2026 for 2026&ndash;2027 Pattern</span>
     <span>&#x1F4DA; Comprehensive Syllabus Hub</span>
     <span>&#x1F468;&#x200D;&#x1F393; Raghavbegins</span>
     <span>&#x2705; 100% Free Open Education</span>
@@ -255,18 +289,18 @@
 
   <section class="hub-section">
     <h2>&#x1F4CB; Strategic Overview &amp; Recruitment Mandate</h2>
-    <p style="color:#CBD5E1;font-size:15.5px">The State Bank of India conducts annual recruitment for Probationary Officers (SBI PO) and Junior Associates (SBI Clerk). Unlike IBPS examinations, SBI PO does not have sectional cutoffs in Prelims and Mains, but enforces strict category-wise overall cutoffs and a highly competitive psychometric and interview phase.</p>
+    <p style="color:var(--txt2);font-size:15.5px">The State Bank of India conducts annual recruitment for Probationary Officers (SBI PO) and Junior Associates (SBI Clerk). Unlike IBPS examinations, SBI PO does not have sectional cutoffs in Prelims and Mains, but enforces strict category-wise overall cutoffs and a highly competitive psychometric and interview phase.</p>
   </section>
 
   <section class="hub-section">
     <h2>&#x2696;&#xFE0F; Official Examination Pattern &amp; Marking Scheme</h2>
     <div class="pattern-card">
       <h3>&#x1F539; Stage 1: Preliminary Examination (CBT / Screening)</h3>
-      <p style="color:#CBD5E1;font-size:14.5px">100 Marks (English: 30 Qs / 20 mins, Quant: 35 Qs / 20 mins, Reasoning: 35 Qs / 20 mins). Negative marking: 0.25 marks per wrong answer.</p>
+      <p style="color:var(--txt2);font-size:14.5px">100 Marks (English: 30 Qs / 20 mins, Quant: 35 Qs / 20 mins, Reasoning: 35 Qs / 20 mins). Negative marking: 0.25 marks per wrong answer.</p>
     </div>
     <div class="pattern-card">
       <h3>&#x1F539; Stage 2: Main Examination (Merit Determination)</h3>
-      <p style="color:#CBD5E1;font-size:14.5px">SBI PO Mains: 200 Marks Objective (Reasoning & Computer: 40 Qs, Data Analysis & Interpretation: 30 Qs, General/Banking Awareness: 50 Qs, English: 35 Qs) + 50 Marks Descriptive Test (Letter & Essay). SBI Clerk Mains: 200 Marks Objective in 160 minutes.</p>
+      <p style="color:var(--txt2);font-size:14.5px">SBI PO Mains: 200 Marks Objective (Reasoning & Computer: 40 Qs, Data Analysis & Interpretation: 30 Qs, General/Banking Awareness: 50 Qs, English: 35 Qs) + 50 Marks Descriptive Test (Letter & Essay). SBI Clerk Mains: 200 Marks Objective in 160 minutes.</p>
     </div>
   </section>
 
@@ -274,19 +308,19 @@
     <h2>&#x1F5FA;&#xFE0F; 4-Phase Battle-Tested Preparation Roadmap</h2>
     <div class="timeline-step">
       <div class="timeline-title">Phase 1: Speed Arithmetic & Baselines (Days 1–25)</div>
-      <p style="color:#CBD5E1;font-size:14px">Master fraction-percentage equivalents (1/2 to 1/20), Vedic math square roots, multiplication ladders, and quadratic sign techniques.</p>
+      <p style="color:var(--txt2);font-size:14px">Master fraction-percentage equivalents (1/2 to 1/20), Vedic math square roots, multiplication ladders, and quadratic sign techniques.</p>
     </div>
     <div class="timeline-step">
       <div class="timeline-title">Phase 2: Complex Puzzles & Advanced DI (Days 26–55)</div>
-      <p style="color:#CBD5E1;font-size:14px">Tackle 8-floor, flat-based, and variable-attribute seating puzzles. Practice Caselet, Missing Data, and Radar DI sets.</p>
+      <p style="color:var(--txt2);font-size:14px">Tackle 8-floor, flat-based, and variable-attribute seating puzzles. Practice Caselet, Missing Data, and Radar DI sets.</p>
     </div>
     <div class="timeline-step">
       <div class="timeline-title">Phase 3: Sectional Time-Cracking & Speed Drills (Days 56–70)</div>
-      <p style="color:#CBD5E1;font-size:14px">Enforce strict 20-minute section drills. Learn to skip lengthy arithmetic on first pass and lock in 28+ marks in 18 minutes.</p>
+      <p style="color:var(--txt2);font-size:14px">Enforce strict 20-minute section drills. Learn to skip lengthy arithmetic on first pass and lock in 28+ marks in 18 minutes.</p>
     </div>
     <div class="timeline-step">
       <div class="timeline-title">Phase 4: Full-Length Mocks & Mistake Notebook (Days 71–84)</div>
-      <p style="color:#CBD5E1;font-size:14px">Simulate real exam pressure every 48 hours. Review errors in your Mistake Notebook using spaced repetition before exam day.</p>
+      <p style="color:var(--txt2);font-size:14px">Simulate real exam pressure every 48 hours. Review errors in your Mistake Notebook using spaced repetition before exam day.</p>
     </div>
   </section>
 
@@ -354,5 +388,6 @@
   </footer>
 </main>
 
+<script src="../js/nav.js"></script>
 </body>
 </html>

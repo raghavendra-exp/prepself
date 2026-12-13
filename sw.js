@@ -1,11 +1,13 @@
 /* PrepSelf Service Worker for Chrome PWA Installation & Offline Support */
-const CACHE_NAME = 'prepself-pwa-v6';
+const CACHE_NAME = 'prepself-pwa-v7';
 const CORE_ASSETS = [
   './',
   'index.html',
   'study-modules.html',
   'quiz-simulator.html',
   'all-exam-roadmaps.html',
+  'notes-vault.html',
+  'mains-mind-map.html',
   'js/nav.js',
   'js/habit-engine.js',
   'js/quiz.js',

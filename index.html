@@ -1891,9 +1891,17 @@
             <p style="font-size:13px;color:var(--txt2);margin:0">Access open textbooks, standard syllabus references, previous year question pattern analysis, and speed-math formula sheets.</p>
           </div>
         </div>
-        <a href="IBPS_SBI_Free_Library.html" class="hub-pill-btn" style="background:linear-gradient(135deg,#059669,#10B981);color:#fff;border:none">
-          &#x1F4D6; Browse Free Library &rarr;
-        </a>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="notes-vault.html" class="hub-pill-btn" style="background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;border:none">
+            &#x1F5C2;&#xFE0F; Exam Notes &amp; Topper Vault &rarr;
+          </a>
+          <a href="mains-mind-map.html" class="hub-pill-btn" style="background:linear-gradient(135deg,#7C3AED,#5B21B6);color:#fff;border:none">
+            &#x1F9E0; Mains Mind Map &rarr;
+          </a>
+          <a href="IBPS_SBI_Free_Library.html" class="hub-pill-btn" style="background:linear-gradient(135deg,#059669,#10B981);color:#fff;border:none">
+            &#x1F4D6; Browse Free Library &rarr;
+          </a>
+        </div>
       </div>
     </section>
 
@@ -3286,14 +3294,15 @@
     /* ── 3. Exam Countdown Widget ── */
     try {
       const EXAM_DATES = [
-        { name: "RRB NTPC City Slip",    date: "2026-12-13", link: "modules/rrb.html", badge: "Result" },
-        { name: "SSC CGL Tier-2 Exam",   date: "2026-12-14", link: "ssc_exam_prompt_generator.html", badge: "Exam" },
         { name: "AFCAT 01/2027 Form End",date: "2026-12-18", link: "modules/defence.html", badge: "Exam" },
         { name: "NDA/CDS (I) Form End",  date: "2026-12-22", link: "modules/defence.html", badge: "Exam" },
+        { name: "RRB NTPC Grad CBT-1",   date: "2026-12-23", link: "modules/rrb.html", badge: "Exam" },
+        { name: "RRB NTPC UG CBT-1",     date: "2027-01-02", link: "modules/rrb.html", badge: "Exam" },
         { name: "XAT 2027 Exam",         date: "2027-01-03", link: "modules/mba.html", badge: "Exam" },
+        { name: "UP Police Form End",    date: "2027-01-10", link: "modules/upprpb.html", badge: "Exam" },
         { name: "JEE Main 2027 Sess-1",  date: "2027-01-20", link: "modules/engineering.html", badge: "Exam" },
+        { name: "IBPS RRB OA Mains",     date: "2027-01-30", link: "bank_exam_prompt_generator.html", badge: "Exam" },
         { name: "GATE 2027 Exam",        date: "2027-02-06", link: "gate_psu_exam_prompt_generator.html", badge: "Exam" },
-        { name: "UPSC NDA & CDS (I)",    date: "2027-04-11", link: "modules/defence.html", badge: "Exam" },
         { name: "UPSC Prelims 2027",     date: "2027-05-23", link: "upsc_prompt_generator.html", badge: "Exam" }
       ];
       const stripEl = document.getElementById("examCountdownStrip");
@@ -3332,27 +3341,41 @@
       // Comprehensive All-India 2026–2027 Calendar & Result Dates Database (Instant Zero-Lag Load)
       const CURATED_2026_UPDATES = [
         {
-          title: "RRB NTPC Graduate (CEN 06/2026) City Intimation Slip Live",
+          title: "RRB NTPC Graduate (CEN 06/2026) City Slip Out; CBT-1 Starts Dec 23",
           cat: "rail",
           isResult: false,
           label: "Railway",
           icon: "&#x1F686;",
           tag: "t-rail",
-          badge: "CITY SLIP LIVE",
+          badge: "CITY SLIP & CBT-1",
           stamp: "DECEMBER 2026 &bull; RRB ALL-INDIA",
-          date: "2026-12-13",
-          desc: "Railway Recruitment Boards activated CEN 06/2026 NTPC Graduate Exam City Intimation Slips and SC/ST Travel Pass links on regional portals.",
+          date: "2026-12-23",
+          desc: "RRB CEN 06/2026 City Intimation Slips released Dec 12 for CBT-1 exams from Dec 23–31, 2026; Undergraduate CEN 07/2026 CBT-1 runs Jan 2–11, 2027.",
           src: "Ministry of Railways",
           tool: "modules/rrb.html"
         },
         {
-          title: "UPSC NDA & NA (I) and CDS (I) 2027 Applications Open (Apply by Dec 22)",
+          title: "UPPRPB UP Police Constable (2,954 Posts) Notification Open Till Jan 10",
+          cat: "upsc",
+          isResult: false,
+          label: "UP Police",
+          icon: "&#x1F46E;",
+          tag: "t-ssc",
+          badge: "OTR APPLY LIVE",
+          stamp: "DECEMBER 2026 &bull; UPPRPB OFFICIAL",
+          date: "2027-01-10",
+          desc: "UPPRPB notified 2,954 Civil Police & Special Security Force Constable vacancies on Dec 10, 2026. Apply via OTR on uppbpb.gov.in through Jan 10, 2027.",
+          src: "UPPRPB Portal",
+          tool: "modules/upprpb.html"
+        },
+        {
+          title: "UPSC NDA & NA (I) and CDS (I) 2027 Applications Open Till Dec 22",
           cat: "def",
           isResult: false,
           label: "Defence",
           icon: "&#x1F396;&#xFE0F;",
           tag: "t-bank",
-          badge: "OTR APPLICATIONS LIVE",
+          badge: "OTR APPLY BY DEC 22",
           stamp: "DECEMBER 2026 &bull; ARMED FORCES",
           date: "2026-12-22",
           desc: "UPSC released Notice 3/2027-NDA-I (394 posts) and Notice 4/2027-CDS-I (451 posts). Online OTR applications close Dec 22, 2026 ahead of the Apr 11, 2027 exam.",
@@ -3360,7 +3383,7 @@
           tool: "modules/defence.html"
         },
         {
-          title: "IAF AFCAT 01/2027 Registration Deadline Extended to Dec 18, 2026",
+          title: "IAF AFCAT 01/2027 Registration Extended to Dec 18 (Exam Jan 31)",
           cat: "def",
           isResult: false,
           label: "Defence",
@@ -3374,7 +3397,21 @@
           tool: "modules/defence.html"
         },
         {
-          title: "JEE Main 2027 Session 1 Exam Dates Set for Jan 20–28, 2027",
+          title: "SSC CGL 2026 Tier 1 Result & Merit List Anticipated Late Dec / Jan",
+          cat: "ssc",
+          isResult: true,
+          label: "SSC",
+          icon: "&#x1F4CB;",
+          tag: "t-ssc",
+          badge: "TIER-1 RESULT AWAITED",
+          stamp: "DECEMBER 2026 &bull; SSC SCHEDULE",
+          date: "2026-12-28",
+          desc: "Following Sep–Oct Tier-1 CBEs and Nov tentative keys, SSC CGL category-wise cutoffs and normalized merit lists are awaited on ssc.gov.in.",
+          src: "SSC Board Notice",
+          tool: "ssc_exam_prompt_generator.html"
+        },
+        {
+          title: "JEE Main 2027 Session 1 City Slip Dec 30; CBT Exams Jan 20–28",
           cat: "gate",
           isResult: false,
           label: "JEE",
@@ -3383,65 +3420,37 @@
           badge: "EXAM SCHEDULE",
           stamp: "JANUARY 2027 &bull; NTA JEE CELL",
           date: "2027-01-20",
-          desc: "NTA concluded Session 1 corrections; city intimation slips release late December 2026, admit cards Jan 13, 2027, and CBT sessions run Jan 20–28, 2027.",
+          desc: "NTA concluded Session 1 corrections; exam city intimation slips release Dec 30, 2026, admit cards Jan 13, 2027, and CBT sessions run Jan 20–28, 2027.",
           src: "NTA JEE Main",
           tool: "modules/engineering.html"
         },
         {
-          title: "SSC CGL 2026 Tier 2 Examination & Normalization Advisory",
-          cat: "ssc",
-          isResult: false,
-          label: "SSC",
-          icon: "&#x1F4CB;",
-          tag: "t-ssc",
-          badge: "TIER-2 EXAM",
-          stamp: "DECEMBER 2026 &bull; SSC SCHEDULE",
-          date: "2026-12-14",
-          desc: "Staff Selection Commission conducts Tier 2 computer-based papers for shortlisted CGL candidates; sectional qualifying cutoffs and typing tests apply.",
-          src: "SSC Board Notice",
-          tool: "ssc_exam_prompt_generator.html"
-        },
-        {
-          title: "IBPS Clerk 2026 Mains Final Result & Provisional Allotment",
+          title: "IBPS RRB Office Assistant Mains Jan 30 & 2027–28 Calendar Expected Jan",
           cat: "bank",
-          isResult: true,
+          isResult: false,
           label: "Banking",
           icon: "&#x1F3E6;",
           tag: "t-bank",
-          badge: "FINAL ALLOTMENT",
-          stamp: "APRIL 2027 &bull; MERIT DECLARATION",
-          date: "2027-04-01",
-          desc: "Institute of Banking Personnel Selection declares combined state-wise merit lists and bank allotments for 11 participating public sector banks on ibps.in.",
+          badge: "BANKING SCHEDULE",
+          stamp: "JANUARY 2027 &bull; IBPS PORTAL",
+          date: "2027-01-30",
+          desc: "IBPS RRB Office Assistant Mains runs Jan 30, 2027 while the annual 2027–28 IBPS exam calendar and SBI PO interviews roll out across Dec–Jan.",
           src: "IBPS Central Board",
           tool: "bank_exam_prompt_generator.html"
         },
         {
-          title: "GATE 2027 Official Exam & PSU Scorecard Cycle",
+          title: "GATE 2027 Multi-Weekend CBT Schedule: Feb 6–21, 2027 (IIT Madras)",
           cat: "gate",
           isResult: false,
           label: "GATE/PSU",
           icon: "&#x2699;&#xFE0F;",
           tag: "t-gate",
-          badge: "EXAM & SCORECARD",
+          badge: "EXAM SCHEDULE",
           stamp: "FEBRUARY 2027 &bull; IIT GATE CELL",
           date: "2027-02-06",
-          desc: "Qualifying marks, All India Ranks (AIR), and valid 3-year scorecards for direct PSU recruitment (IOCL, NTPC, ONGC, BHEL) and M.Tech counseling.",
+          desc: "IIT Madras conducts GATE 2027 across 30 test papers on Feb 6, 7, 13, 14, 20, and 21, 2027 for M.Tech admissions and PSU recruitment.",
           src: "IIT Organizing Institute",
           tool: "gate_psu_exam_prompt_generator.html"
-        },
-        {
-          title: "NEET UG 2027 Updated 180-Question / 180-Minute Pattern Cycle",
-          cat: "neet",
-          isResult: false,
-          label: "NEET",
-          icon: "&#x1F9EC;",
-          tag: "t-neet",
-          badge: "NTA MEDICAL PATTERN",
-          stamp: "MAY 2027 &bull; NTA MEDICAL",
-          date: "2027-05-02",
-          desc: "NTA/NMC aligned NEET UG preparation for 180 compulsory questions in 180 minutes across Physics, Chemistry, Botany, and Zoology (720 marks).",
-          src: "NTA NEET Portal",
-          tool: "modules/neet.html"
         }
       ];
 

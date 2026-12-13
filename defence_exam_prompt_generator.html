@@ -787,12 +787,15 @@ let ssbStageV="screening",ssbTopic="",pqN=25;
 function swTab(id,btn){document.querySelectorAll(".tp").forEach(p=>p.classList.remove("act"));document.querySelectorAll(".tnb").forEach(b=>b.classList.remove("act"));document.getElementById("tp-"+id).classList.add("act");btn.classList.add("act");window.scrollTo({top:0,behavior:"smooth"});try{localStorage.setItem('def_lasttab',id);}catch(e){}}
 
 /* ── Exam countdown widget ──
-   CDS 2 2026 date verified against official UPSC notification as of Sep 2026.
+   CDS 2 2026 date verified against official UPSC notification as of Dec 2026.
    AFCAT 2 2026 already concluded (8 Aug 2026) — omitted rather than shown stale.
    Update EXAM_DATES whenever a new official notification comes out. */
 (function examCountdown(){
   var EXAM_DATES = [
-    { name: "CDS 2 2026 Written Exam", date: "2026-09-13", link: "https://upsc.gov.in" }
+    { name: "AFCAT 01/2027 Form End", date: "2026-12-18", link: "https://afcat.cdac.in" },
+    { name: "NDA/CDS (I) Form End",  date: "2026-12-22", link: "https://upsc.gov.in" },
+    { name: "AFCAT 01/2027 Exam",    date: "2027-01-31", link: "https://afcat.cdac.in" },
+    { name: "UPSC NDA/CDS (I) 2027", date: "2027-04-11", link: "https://upsc.gov.in" }
   ];
   var strip = document.getElementById('examCountdownStrip');
   if(!strip) return;

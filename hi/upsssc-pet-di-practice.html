@@ -82,11 +82,7 @@
       margin: 0 auto;
       padding: 30px 20px 80px;
     }
-    .hdr {
-      background: #070B19;
-      border-bottom: 1px solid var(--card-border);
-      padding: 14px 20px;
-    }
+
     .hdr-inner {
       max-width: 1100px;
       margin: 0 auto;
@@ -158,25 +154,27 @@
       border-color: var(--accent-orange);
     }
     .opt-btn.correct {
-      background: rgba(52,211,153,0.2) !important;
-      border-color: var(--accent-green) !important;
-      color: #A7F3D0 !important;
+      background: rgba(16,185,129,0.16) !important;
+      border-color: #059669 !important;
+      color: #065F46 !important;
       font-weight: 800;
     }
     .opt-btn.wrong {
-      background: rgba(239,68,68,0.2) !important;
-      border-color: #EF4444 !important;
-      color: #FCA5A5 !important;
+      background: rgba(239,68,68,0.14) !important;
+      border-color: #DC2626 !important;
+      color: #991B1B !important;
     }
+    [data-theme="dark"] .opt-btn.correct { color: #A7F3D0 !important; border-color: #34D399 !important; }
+    [data-theme="dark"] .opt-btn.wrong { color: #FCA5A5 !important; border-color: #EF4444 !important; }
     .sol {
       display: none;
-      background: rgba(15,23,42,0.95);
+      background: var(--sf);
       border-left: 3px solid var(--accent-orange);
       padding: 10px 14px;
       border-radius: 0 8px 8px 0;
       margin-top: 8px;
       font-size: 13.5px;
-      color: #FED7AA;
+      color: var(--txt2);
     }
     .ft {
       border-top: 1px solid var(--card-border);
@@ -236,7 +234,7 @@
   <h1>UPSSSC PET ग्राफ एवं तालिका व्याख्या (20 अंक) संपूर्ण तैयारी</h1>
 
   <div class="meta">
-    <span>📅 अद्यतन: अक्टूबर 2026 (2026–2027 परीक्षा)</span>
+    <span>📅 अद्यतन: दिसंबर 2026 (2026–2027 परीक्षा)</span>
     <span>🎯 कुल अंक: 20 अंक (2 ग्राफ = 10 अंक + 2 तालिका = 10 अंक)</span>
     <span>⏱️ नकारात्मक अंकन: 0.25 (1/4 अंक) प्रति गलत उत्तर</span>
   </div>
@@ -433,7 +431,6 @@
   function resetDIQuiz() {
     diSolved = 0;
     diScore = 0;
-    document.getElementById('di-done').textContent = '0';
     document.getElementById('di-status').innerHTML = 'प्रगति: <span id="di-done">0</span>/5 हल किए गए';
 
     document.querySelectorAll('.q-box').forEach(box => {
